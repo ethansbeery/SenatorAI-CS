@@ -1,0 +1,143 @@
+BMHS VARSITY ATHLETIC RESULTS — STATIC SNAPSHOT 2026-11-25
+Each line: date | sport | opponent | McMahon score | opponent score | W/L/T. Scores are always written with McMahon first (for a co-op, the co-op score is first). Only team-level scores are recorded. Some schedules are incomplete or inconsistent; missing games are not assumed to be losses. Do not treat a partial list as a full season.
+
+FOOTBALL — FALL 2026
+2026-09-10 | Football | Fairfield Ludlowe | 18 | 49 | L
+2026-09-18 | Football | Manchester | 0 | 38 | L
+2026-09-25 | Football | New Canaan | 0 | 49 | L
+2026-10-02 | Football | Hillhouse | 6 | 12 | L
+2026-10-10 | Football | Bridgeport Central | 38 | 28 | W
+2026-10-23 | Football | Darien | 0 | 42 | L
+2026-11-06 | Football | Stamford | 33 | 49 | L
+2026-11-14 | Football | Westhill | 6 | 27 | L
+2026-11-19 | Football | Trumbull | 8 | 61 | L
+Record for the nine results above: 1–8. Thanksgiving game against Norwalk scheduled Nov 26, 2026; no final result as of snapshot. Manchester score is 0–38 according to MaxPreps, replacing an earlier inconsistent 0–26 entry.
+Sources: https://www.maxpreps.com/ct/norwalk/mcmahon-senators/football/schedule/ and https://www.maxpreps.com/ct/norwalk/mcmahon-senators/football/
+
+BOYS SOCCER — FALL 2026
+2026-09-09 | Boys Soccer | Greenwich | 0 | 5 | L
+2026-09-14 | Boys Soccer | Stamford | 1 | 2 | L
+2026-09-16 | Boys Soccer | Darien | 2 | 2 | T
+2026-09-19 | Boys Soccer | St. Joseph | 3 | 1 | W
+2026-09-23 | Boys Soccer | Wilton | 2 | 3 | L
+2026-09-28 | Boys Soccer | New Canaan | 4 | 0 | W
+2026-09-30 | Boys Soccer | Trumbull | 1 | 3 | L
+2026-10-06 | Boys Soccer | Danbury | 2 | 0 | W
+2026-10-09 | Boys Soccer | Westhill | 3 | 0 | W
+2026-10-10 | Boys Soccer | Shelton | 4 | 1 | W
+2026-10-12 | Boys Soccer | Bridgeport Central | DISPUTED | DISPUTED | Unconfirmed (MaxPreps 1–0 win; FCIAC 0–0 tie)
+2026-10-14 | Boys Soccer | Norwalk | 4 | 0 | W
+2026-10-17 | Boys Soccer | Staples | 2 | 3 | L
+2026-10-21 | Boys Soccer | Ridgefield | 0 | 0 | T
+2026-10-24 | Boys Soccer | Fairfield Ludlowe | 3 | 2 | W
+2026-11-06 | Boys Soccer | Fairfield Warde | 2 | 1 | W | CIAC Class LL playoffs
+2026-11-09 | Boys Soccer | Xavier | 3 | 2 | W | CIAC Class LL playoffs
+2026-11-12 | Boys Soccer | Fairfield Prep | 4 | 2 | W | CIAC Class LL playoffs
+2026-11-17 | Boys Soccer | Greenwich | 1 | 5 | L | CIAC Class LL playoffs
+MaxPreps team overview reports 11–6–2 overall and 7–4–2 league as of Nov 23, 2026. The FCIAC Bridgeport Central discrepancy means this is provider-reported, not independently reconciled. Dates for playoff games use individual game reports rather than inconsistent schedule-at-a-glance dates.
+Sources: https://www.maxpreps.com/ct/norwalk/mcmahon-senators/soccer/schedule/ ; https://www.maxpreps.com/ct/norwalk/mcmahon-senators/soccer/ ; https://www.fciac.net/?p=1216172
+
+GIRLS SOCCER — FALL 2026
+2026-09-08 | Girls Soccer | Greenwich | 0 | 4 | L
+2026-09-10 | Girls Soccer | Stamford | 2 | 0 | W
+2026-09-15 | Girls Soccer | Darien | 1 | 0 | W
+2026-09-19 | Girls Soccer | St. Joseph | 0 | 4 | L
+2026-09-23 | Girls Soccer | Wilton | 1 | 0 | W
+2026-09-29 | Girls Soccer | Trumbull | 1 | 2 | L
+2026-10-01 | Girls Soccer | Fairfield Warde | 0 | 0 | T
+2026-10-03 | Girls Soccer | New Canaan | 0 | 0 | T
+2026-10-05 | Girls Soccer | Danbury | 3 | 1 | W
+2026-10-08 | Girls Soccer | Westhill | 3 | 0 | W
+2026-10-10 | Girls Soccer | Bridgeport Central | 8 | 1 | W
+2026-10-13 | Girls Soccer | Norwalk | 8 | 0 | W
+2026-10-15 | Girls Soccer | Staples | 0 | 2 | L | FCIAC result; missing from MaxPreps result rows
+2026-10-17 | Girls Soccer | Weston | 3 | 0 | W
+2026-10-19 | Girls Soccer | Ridgefield | 1 | 3 | L
+2026-10-22 | Girls Soccer | Fairfield Ludlowe | 0 | 1 | L
+2026-11-06 | Girls Soccer | Newington | 2 | 1 | W | CIAC playoffs
+2026-11-10 | Girls Soccer | St. Joseph | 0 | 2 | L | CIAC playoffs
+MaxPreps reports 9–6–2 overall, 7–5–2 league; it omits the reported Staples loss from its completed results. The 18 games listed above total 9–7–2. Do not claim one definitive record without noting this difference.
+Sources: https://www.maxpreps.com/ct/norwalk/mcmahon-senators/soccer/girls/schedule/ ; https://www.fciac.net/?p=1216172
+
+GIRLS VOLLEYBALL — FALL 2026 (selected results; sets)
+2026-10-13 | Girls Volleyball | Danbury | 1 | 3 | L
+2026-10-15 | Girls Volleyball | Westhill | 0 | 3 | L
+2026-10-16 | Girls Volleyball | New Canaan | 0 | 3 | L
+2026-10-23 | Girls Volleyball | Staples | 0 | 3 | L
+2026-10-26 | Girls Volleyball | Ridgefield | 0 | 3 | L
+Sources: https://www.fciac.net/?p=1216172 ; https://www.fciac.net/1216400/fciac-scoreboard-and-schedule-for-oct-26-28/ ; https://patch.com/connecticut/norwalk/norwalk-sports-scoreboard-heres-how-your-local-teams-performed-weekend
+
+FIELD HOCKEY — FALL 2026 (selected)
+2026-10-13 | Field Hockey | Wilton | 0 | 8 | L
+2026-10-15 | Field Hockey | Stamford | 0 | 1 | L
+Source: https://www.fciac.net/?p=1216172
+
+GIRLS SWIMMING AND DIVING — FALL 2026 (Norwalk/McMahon co-op)
+2026-10-07 | Girls Swimming | New Canaan | 80 | 95 | L
+Source: https://www.fciac.net/1216027/fciac-scoreboard-and-schedule-for-oct-5-10/
+
+BOYS LACROSSE — SPRING 2026 (2025–26 school year; selected results)
+2026-04-04 | Boys Lacrosse | Weston | 4 | 15 | L
+2026-04-11 | Boys Lacrosse | Granby Memorial | 8 | 11 | L
+2026-04-14 | Boys Lacrosse | Staples | 0 | 19 | L
+2026-04-16 | Boys Lacrosse | Shelton | 9 | 5 | W
+2026-04-18 | Boys Lacrosse | Fairfield Ludlowe | 4 | 14 | L
+2026-04-21 | Boys Lacrosse | Westhill | 15 | 0 | W
+2026-04-27 | Boys Lacrosse | Bethel | 9 | 4 | W
+2026-04-30 | Boys Lacrosse | Stamford | 16 | 5 | W
+2026-05-07 | Boys Lacrosse | St. Joseph | 4 | 14 | L
+2026-05-09 | Boys Lacrosse | Norwalk | 13 | 1 | W
+2026-05-12 | Boys Lacrosse | Fairfield Warde | 9 | 11 | L
+2026-05-14 | Boys Lacrosse | Trumbull | 4 | 3 | W
+2026-05-16 | Boys Lacrosse | New Canaan | 1 | 16 | L
+2026-05-19 | Boys Lacrosse | East Lyme | 5 | 9 | L
+2026-05-21 | Boys Lacrosse | Hamden | 11 | 8 | W
+2026-05-26 | Boys Lacrosse | Bunnell | 17 | 1 | W
+2026-06-03 | Boys Lacrosse | Glastonbury | 2 | 16 | L | playoffs
+Provider lists duplicate entries with alternate opponent labels; omitted likely duplicate rows. Do not infer a definitive season record.
+Source: https://www.maxpreps.com/ct/norwalk/mcmahon-senators/lacrosse/schedule/
+
+GIRLS LACROSSE — SPRING 2026 (selected results)
+2026-04-01 | Girls Lacrosse | Hamden | 8 | 5 | W
+2026-04-06 | Girls Lacrosse | East Catholic | 9 | 8 | W
+2026-04-09 | Girls Lacrosse | Danbury | 4 | 7 | L
+2026-04-11 | Girls Lacrosse | St. Joseph | 8 | 9 | L
+2026-04-21 | Girls Lacrosse | Westhill | 7 | 5 | W
+2026-04-25 | Girls Lacrosse | Joel Barlow | 6 | 14 | L
+2026-04-30 | Girls Lacrosse | Stamford | 11 | 8 | W
+2026-05-05 | Girls Lacrosse | New Canaan | 2 | 16 | L
+2026-05-07 | Girls Lacrosse | Bethel | 16 | 9 | W
+2026-05-09 | Girls Lacrosse | Norwalk | 9 | 8 | W
+2026-05-14 | Girls Lacrosse | Trumbull | 4 | 12 | L
+2026-05-16 | Girls Lacrosse | Weston | 9 | 11 | L
+2026-05-21 | Girls Lacrosse | Westhill | 10 | 7 | W
+2026-06-02 | Girls Lacrosse | Greenwich | 3 | 18 | L | playoffs
+Provider lists the Greenwich match twice; retained one result. Definitive season record not established.
+Source: https://www.maxpreps.com/ct/norwalk/mcmahon-senators/lacrosse/girls/schedule/
+
+BASEBALL — SPRING 2026 (selected)
+2026-04-07 | Baseball | New Milford | 4 | 6 | L
+2026-04-11 | Baseball | Norwalk | 4 | 10 | L
+2026-04-16 | Baseball | Stamford | 1 | 11 | L
+2026-05-07 | Baseball | Norwalk | 1 | 8 | L
+2026-05-11 | Baseball | St. Joseph | 1 | 7 | L
+2026-05-18 | Baseball | Darien | 3 | 7 | L
+Source: MaxPreps individual games and https://www.maxpreps.com/ct/norwalk/mcmahon-senators/baseball/
+
+SOFTBALL — SPRING 2026 (selected)
+2026-04-08 | Softball | Weston | 18 | 6 | W
+2026-05-05 | Softball | Norwalk | 4 | 13 | L
+2026-05-18 | Softball | Darien | 1 | 13 | L
+2026-05-28 | Softball | Stratford | 7 | 6 | W
+Source: MaxPreps individual games and https://www.maxpreps.com/ct/norwalk/mcmahon-senators/softball/
+
+BASKETBALL — WINTER 2025–26 (selected)
+2026-02-03 | Boys Basketball | Bridgeport Central | 49 | 50 | L
+2026-02-06 | Girls Basketball | Norwalk | 50 | 45 | W
+Sources: https://www.maxpreps.com/ct/norwalk/mcmahon-senators/basketball/ ; https://www.maxpreps.com/ct/norwalk/mcmahon-senators/basketball/girls/
+
+BOYS VOLLEYBALL — SPRING 2026 (selected)
+2026-05-07 | Boys Volleyball | Norwalk | 0 | 3 | L
+Source: https://www.maxpreps.com/ct/norwalk/mcmahon-senators/volleyball/boys/
+
+Other sports (track, tennis, golf, ice hockey, wrestling and others) are not comprehensively covered here. For full records and future scores, use https://www.fciac.net/ or https://ciac.fpsports.org/ or the BMHS athletics page. No live scores are available in this static file.

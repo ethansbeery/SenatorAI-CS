@@ -1,0 +1,1637 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMHS | SenatorAI — Student Prototype</title>
+
+<style>
+
+:root {
+    --navy: #0d233f;
+    --red: #c11c2e;
+    --ink: #19283a;
+    --muted: #5e6d7e;
+    --pale: #f2f5f8;
+    --line: #dce2e9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: white;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    border: 0;
+    cursor: pointer;
+    border-radius: 7px;
+}
+
+button:disabled {
+    cursor: default;
+    opacity: .6;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid #4284ca;
+    outline-offset: 2px;
+}
+
+/* Unofficial demonstration banner */
+
+.demo {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 30;
+    min-height: 23px;
+    background: #fff1c9;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 4px 8px;
+}
+
+main {
+    padding-top: 23px;
+}
+
+/* District navigation */
+
+.utility {
+    height: 39px;
+    background: var(--navy);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    font-size: 12px;
+    font-weight: bold;
+    gap: 18px;
+}
+
+.utility-right {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+}
+
+/* School branding */
+
+.brand {
+    height: 105px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 27px;
+    color: var(--navy);
+}
+
+.brand-mark {
+    width: 102px;
+    height: 76px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.brand h1 {
+    font-size: 32px;
+    margin: 0 0 5px;
+    line-height: 1.15;
+}
+
+.brand p {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--muted);
+    margin: 0;
+    letter-spacing: .3px;
+}
+
+/* Main navigation */
+
+.nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    min-height: 52px;
+    background: var(--navy);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.nav span {
+    display: grid;
+    place-items: center;
+    padding: 10px;
+    text-align: center;
+    border-right: 1px solid #30445c;
+}
+
+/* Campus illustration */
+
+.hero {
+    height: 350px;
+    position: relative;
+    overflow: hidden;
+    background: #71a7d0;
+}
+
+.hero svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.hero-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: auto 0 0;
+    height: 140px;
+    background: linear-gradient(
+        transparent,
+        rgba(5,18,34,.667)
+    );
+    pointer-events: none;
+}
+
+.hero-caption {
+    position: absolute;
+    left: 25px;
+    bottom: 20px;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.dots {
+    position: absolute;
+    bottom: 17px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 11px;
+}
+
+.dots i {
+    width: 8px;
+    height: 8px;
+    border: 1px solid #ffffffcd;
+    border-radius: 50%;
+}
+
+.dots i:first-child {
+    background: #ffffffcd;
+}
+
+/* Red quick-link tiles */
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    background: var(--red);
+    color: white;
+}
+
+.tile {
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+    padding: 12px 8px;
+    border-right: 1px solid #e0606b;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.tile svg {
+    width: 37px;
+    height: 34px;
+    fill: none;
+    stroke: white;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+/* News and calendar */
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    padding: 27px 32px 30px;
+    min-height: 320px;
+}
+
+.content h2 {
+    color: var(--navy);
+    font-size: 29px;
+    margin: 0 0 7px;
+}
+
+.accent {
+    width: 49px;
+    height: 4px;
+    background: var(--red);
+    margin-bottom: 9px;
+}
+
+.news-row {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.date {
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--red);
+    margin-bottom: 4px;
+}
+
+.news-row strong {
+    font-size: 15px;
+    color: var(--navy);
+}
+
+.more {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--red);
+    margin-top: 10px;
+}
+
+.sample-note {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 10px 0 0;
+}
+
+/* Footer */
+
+footer {
+    background: var(--navy);
+    color: white;
+    min-height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 24px 32px;
+}
+
+footer strong {
+    font-size: 21px;
+}
+
+footer span {
+    font-size: 13px;
+}
+
+#homepage-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Floating SenatorAI chatbot */
+
+#chat {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+
+    width: min(408px, calc(100vw - 30px));
+    height: min(555px, calc(100dvh - 67px));
+
+    z-index: 20;
+    background: white;
+    border: 1px solid #bcc6d3;
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    box-shadow: 0 4px 18px #0d233f18;
+}
+
+.chat-header {
+    background: var(--navy);
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 14px 12px 10px;
+    border-bottom: 4px solid var(--red);
+    flex-shrink: 0;
+}
+
+.chat-mark {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+}
+
+.chat-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.chat-heading h2 {
+    font-size: 19px;
+    line-height: 1.2;
+    margin: 0 0 3px;
+}
+
+#status {
+    font-size: 11px;
+    color: #d5e0ef;
+    line-height: 1.25;
+}
+
+#minimize {
+    background: transparent;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    width: 32px;
+    height: 36px;
+}
+
+#minimize:hover {
+    background: #ffffff18;
+}
+
+/* Chat message area */
+
+#messages {
+    background: var(--pale);
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 13px 12px 10px;
+    overscroll-behavior: contain;
+}
+
+.message {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 11px;
+}
+
+.message.user {
+    align-items: flex-end;
+}
+
+.author {
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--muted);
+    margin-bottom: 4px;
+}
+
+.bubble {
+    width: 280px;
+    max-width: 90%;
+    padding: 9px 10px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: white;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.43;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.user .bubble {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+}
+
+/* Suggested questions */
+
+#suggestions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    margin-bottom: 11px;
+}
+
+.try {
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--muted);
+    padding: 3px 3px 1px;
+}
+
+#suggestions button {
+    background: white;
+    color: var(--navy);
+    font-size: 12px;
+    padding: 7px 10px;
+    text-align: left;
+    max-width: 100%;
+}
+
+#suggestions button:hover:not(:disabled) {
+    background: #e1e8ef;
+}
+
+.typing {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 5px 4px 12px;
+}
+
+/* Chat input */
+
+.bottom {
+    background: white;
+    padding: 10px 12px;
+    flex-shrink: 0;
+}
+
+.compose {
+    display: flex;
+    gap: 7px;
+}
+
+#question {
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    min-width: 0;
+    flex: 1;
+    padding: 9px 10px;
+    font-size: 14px;
+    color: var(--ink);
+    height: 40px;
+}
+
+#question::placeholder {
+    color: var(--muted);
+}
+
+#send {
+    background: var(--red);
+    color: white;
+    font-weight: bold;
+    font-size: 13px;
+    width: 82px;
+    height: 40px;
+    white-space: nowrap;
+}
+
+#send:hover:not(:disabled) {
+    background: #a91425;
+}
+
+.note {
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.3;
+    color: var(--muted);
+    margin: 8px 0 0;
+}
+
+.note + .note {
+    margin-top: 1px;
+}
+
+/* Minimized chatbot launcher */
+
+#launcher {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 183px;
+    height: 48px;
+    background: var(--navy);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    z-index: 20;
+    box-shadow: 0 3px 12px #0d233f30;
+}
+
+/* Mobile compatibility */
+
+@media (max-width: 700px) {
+
+    .utility {
+        padding: 0 12px;
+    }
+
+    .utility-right {
+        gap: 12px;
+    }
+
+    .utility-right span:nth-child(-n+2) {
+        display: none;
+    }
+
+    .brand {
+        padding: 11px 15px;
+        gap: 8px;
+    }
+
+    .brand-mark {
+        width: 70px;
+    }
+
+    .brand h1 {
+        font-size: 23px;
+    }
+
+    .nav {
+        font-size: 12px;
+    }
+
+    .nav span {
+        padding: 8px 3px;
+    }
+
+    .tiles {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+        padding: 24px 18px;
+        gap: 25px;
+    }
+
+    .hero {
+        height: 280px;
+    }
+
+    footer {
+        padding: 20px 18px;
+        flex-wrap: wrap;
+    }
+
+    #chat {
+        right: 12px;
+        bottom: 12px;
+        width: min(408px, calc(100vw - 24px));
+    }
+
+    #launcher {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .hero-caption {
+        left: 12px;
+        font-size: 11px;
+    }
+
+    .dots {
+        left: auto;
+        right: 12px;
+        transform: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- School logo and quick-link icons -->
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="0"
+     height="0"
+     style="position:absolute;overflow:hidden"
+     aria-hidden="true">
+
+<defs>
+
+    <symbol id="mark" viewBox="0 0 100 77">
+
+        <rect x="4" y="3.5"
+              width="92" height="70"
+              rx="5" fill="white"/>
+
+        <text x="50" y="63.5"
+              fill="#0d233f"
+              font-family="Georgia,serif"
+              font-size="75"
+              font-weight="bold"
+              text-anchor="middle">M</text>
+
+        <rect x="7" y="33.5"
+              width="86" height="18"
+              fill="#c11c2e"/>
+
+        <text x="50" y="46.5"
+              fill="white"
+              font-family="Arial,sans-serif"
+              font-size="11"
+              font-weight="bold"
+              text-anchor="middle">McMAHON</text>
+
+    </symbol>
+
+    <symbol id="student" viewBox="0 0 37 34">
+        <path d="M2 11 18 4 35 11 18 18Z
+                 M9 15Q9 27 18 27T27 15
+                 M32 12V25"/>
+    </symbol>
+
+    <symbol id="family" viewBox="0 0 37 34">
+        <circle cx="19" cy="8" r="5"/>
+        <circle cx="6" cy="12" r="4"/>
+        <circle cx="32" cy="12" r="4"/>
+        <rect x="10" y="16"
+              width="17" height="14" rx="4"/>
+        <path d="M0 25a6.5 6.5 0 0 1 13 0
+                 M25 25a6 6 0 0 1 12 0"/>
+    </symbol>
+
+    <symbol id="meal" viewBox="0 0 37 34">
+        <circle cx="20.5" cy="16.5" r="11.5"/>
+        <circle cx="20.5" cy="16.5" r="7.5"/>
+        <path d="M4 3V30 M1 3V10H7V3"/>
+    </symbol>
+
+    <symbol id="bus" viewBox="0 0 37 34">
+        <rect x="4" y="4"
+              width="29" height="24" rx="3"/>
+        <rect x="8" y="8"
+              width="21" height="10"/>
+        <path d="M18 8V18"/>
+        <circle cx="10.5" cy="28"
+                r="3.5" fill="white"/>
+        <circle cx="27.5" cy="28"
+                r="3.5" fill="white"/>
+    </symbol>
+
+    <symbol id="mail" viewBox="0 0 37 34">
+        <rect x="2" y="6"
+              width="33" height="23" rx="2"/>
+        <path d="M3 7 18 19 34 7"/>
+    </symbol>
+
+    <symbol id="calendar" viewBox="0 0 37 34">
+        <rect x="3" y="6"
+              width="31" height="25" rx="3"/>
+        <path d="M3 14H34 M11 2V10 M26 2V10"/>
+        <path d="M10 18h3v3h-3z
+                 M18 18h3v3h-3z
+                 M26 18h3v3h-3z
+                 M10 25h3v3h-3z
+                 M18 25h3v3h-3z
+                 M26 25h3v3h-3z"
+              fill="white" stroke="none"/>
+    </symbol>
+
+</defs>
+</svg>
+
+<!-- Unofficial student demonstration label -->
+
+<div class="demo">
+    UNOFFICIAL STUDENT DEMO • NOT THE LIVE SCHOOL WEBSITE
+</div>
+
+<main>
+
+<img id="homepage-image"
+     alt="School homepage screenshot used as a decorative student demonstration"
+     hidden>
+
+<div id="reconstructed">
+
+    <!-- District navigation -->
+
+    <div class="utility">
+
+        <span>District Home ▾</span>
+
+        <div class="utility-right">
+            <span>Student Registration</span>
+            <span>Employment</span>
+            <span>Quick Links ▾</span>
+            <span>Search ⌕</span>
+        </div>
+
+    </div>
+
+    <!-- School branding -->
+
+    <header class="brand">
+
+        <svg id="default-logo"
+             class="brand-mark"
+             aria-hidden="true">
+
+            <use href="#mark"/>
+
+        </svg>
+
+        <img id="school-logo"
+             class="brand-mark"
+             alt="School logo"
+             hidden>
+
+        <div>
+
+            <h1>Brien McMahon High School</h1>
+
+            <p>NORWALK PUBLIC SCHOOLS</p>
+
+        </div>
+
+    </header>
+
+    <!-- Main navigation -->
+
+    <div class="nav"
+         aria-label="Decorative school navigation">
+
+        <span>About ▾</span>
+        <span>For Families ▾</span>
+        <span>For Students ▾</span>
+        <span>Academics ▾</span>
+        <span>Activities ▾</span>
+
+    </div>
+
+    <!-- Campus illustration -->
+
+    <section class="hero"
+             aria-label="Campus illustration">
+
+        <svg id="campus-art"
+             viewBox="0 0 1200 350"
+             preserveAspectRatio="none"
+             role="img"
+             aria-label="Illustration of a school building">
+
+            <defs>
+
+                <linearGradient id="sky"
+                                x1="0" x2="0"
+                                y1="0" y2="1">
+
+                    <stop stop-color="#71a7d0"/>
+
+                    <stop offset="1"
+                          stop-color="#e0eef6"/>
+
+                </linearGradient>
+
+                <g id="classroom">
+
+                    <rect width="52" height="35"
+                          fill="#dfdccd"/>
+
+                    <rect x="3" y="3"
+                          width="46" height="29"
+                          fill="#41667b"/>
+
+                    <path d="M25 3V31"
+                          stroke="#a7bec9"/>
+
+                </g>
+
+                <g id="tree">
+
+                    <rect x="0" y="156"
+                          width="9" height="100"
+                          fill="#604b35"/>
+
+                    <ellipse cx="4.5" cy="139"
+                             rx="39.5" ry="47"
+                             fill="#35653d"/>
+
+                    <ellipse cx="-7.5" cy="152"
+                             rx="34.5" ry="37"
+                             fill="#527d46"/>
+
+                    <ellipse cx="12" cy="127"
+                             rx="24" ry="29"
+                             fill="#719750"/>
+
+                </g>
+
+            </defs>
+
+            <!-- Sky and clouds -->
+
+            <rect width="1200" height="350"
+                  fill="url(#sky)"/>
+
+            <g fill="#f3f8fc" opacity=".608">
+
+                <ellipse cx="167" cy="38"
+                         rx="87" ry="14"/>
+
+                <ellipse cx="480" cy="52"
+                         rx="80" ry="12"/>
+
+                <ellipse cx="993.5" cy="41.5"
+                         rx="106.5" ry="14.5"/>
+
+            </g>
+
+            <!-- Grass and pavement -->
+
+            <rect y="217"
+                  width="1200" height="133"
+                  fill="#526b45"/>
+
+            <path d="M30 253H1180L1200 350H0Z"
+                  fill="#c6c3b5"/>
+
+            <!-- Main brick building -->
+
+            <rect x="75" y="97"
+                  width="1050" height="167"
+                  fill="#934e3b"/>
+
+            <rect x="75" y="97"
+                  width="1050" height="12"
+                  fill="#a86049"/>
+
+            <g fill="#d0c7b5">
+
+                <rect x="75" y="115"
+                      width="1050" height="5"/>
+
+                <rect x="75" y="168"
+                      width="1050" height="5"/>
+
+                <rect x="75" y="217"
+                      width="1050" height="5"/>
+
+            </g>
+
+            <!-- Classroom windows -->
+
+            <use href="#classroom" x="100" y="130"/>
+            <use href="#classroom" x="100" y="183"/>
+            <use href="#classroom" x="175" y="130"/>
+            <use href="#classroom" x="175" y="183"/>
+            <use href="#classroom" x="250" y="130"/>
+            <use href="#classroom" x="250" y="183"/>
+            <use href="#classroom" x="325" y="130"/>
+            <use href="#classroom" x="325" y="183"/>
+            <use href="#classroom" x="400" y="130"/>
+            <use href="#classroom" x="400" y="183"/>
+            <use href="#classroom" x="475" y="130"/>
+            <use href="#classroom" x="475" y="183"/>
+            <use href="#classroom" x="550" y="130"/>
+            <use href="#classroom" x="550" y="183"/>
+            <use href="#classroom" x="625" y="130"/>
+            <use href="#classroom" x="625" y="183"/>
+            <use href="#classroom" x="700" y="130"/>
+            <use href="#classroom" x="700" y="183"/>
+            <use href="#classroom" x="775" y="130"/>
+            <use href="#classroom" x="775" y="183"/>
+            <use href="#classroom" x="850" y="130"/>
+            <use href="#classroom" x="850" y="183"/>
+            <use href="#classroom" x="925" y="130"/>
+            <use href="#classroom" x="925" y="183"/>
+            <use href="#classroom" x="1000" y="130"/>
+            <use href="#classroom" x="1000" y="183"/>
+            <use href="#classroom" x="1075" y="130"/>
+            <use href="#classroom" x="1075" y="183"/>
+
+            <!-- Main entrance -->
+
+            <rect x="422" y="67"
+                  width="258" height="202"
+                  fill="#e1ded1"/>
+
+            <rect x="444" y="94"
+                  width="214" height="135"
+                  fill="#a3b9c0"/>
+
+            <g fill="#365d78">
+
+                <rect x="448" y="98" width="38" height="37"/>
+                <rect x="448" y="140" width="38" height="37"/>
+                <rect x="448" y="182" width="38" height="37"/>
+                <rect x="448" y="224" width="38" height="37"/>
+
+                <rect x="491" y="98" width="38" height="37"/>
+                <rect x="491" y="140" width="38" height="37"/>
+                <rect x="491" y="182" width="38" height="37"/>
+                <rect x="491" y="224" width="38" height="37"/>
+
+                <rect x="534" y="98" width="38" height="37"/>
+                <rect x="534" y="140" width="38" height="37"/>
+                <rect x="534" y="182" width="38" height="37"/>
+                <rect x="534" y="224" width="38" height="37"/>
+
+                <rect x="577" y="98" width="38" height="37"/>
+                <rect x="577" y="140" width="38" height="37"/>
+                <rect x="577" y="182" width="38" height="37"/>
+                <rect x="577" y="224" width="38" height="37"/>
+
+                <rect x="620" y="98" width="38" height="37"/>
+                <rect x="620" y="140" width="38" height="37"/>
+                <rect x="620" y="182" width="38" height="37"/>
+                <rect x="620" y="224" width="38" height="37"/>
+
+            </g>
+
+            <g fill="#e8e5dc">
+
+                <rect x="397" y="224"
+                      width="306" height="14"/>
+
+                <rect x="420" y="238"
+                      width="10" height="40"/>
+
+                <rect x="675" y="238"
+                      width="10" height="40"/>
+
+            </g>
+
+            <rect x="464" y="239"
+                  width="170" height="34"
+                  fill="#2a414e"/>
+
+            <g fill="#cdd7db">
+
+                <rect x="470" y="241" width="2" height="30"/>
+                <rect x="502" y="241" width="2" height="30"/>
+                <rect x="534" y="241" width="2" height="30"/>
+                <rect x="566" y="241" width="2" height="30"/>
+                <rect x="598" y="241" width="2" height="30"/>
+                <rect x="630" y="241" width="2" height="30"/>
+
+            </g>
+
+            <text x="95" y="92"
+                  font-size="16"
+                  font-family="Arial,sans-serif"
+                  font-weight="bold"
+                  fill="#342d2a">
+
+                BRIEN McMAHON HIGH SCHOOL
+
+            </text>
+
+            <!-- Trees -->
+
+            <use href="#tree" x="35"/>
+            <use href="#tree" x="220"/>
+            <use href="#tree" x="810"/>
+            <use href="#tree" x="1110"/>
+            <use href="#tree" x="1170"/>
+
+            <!-- Entrance posts -->
+
+            <rect x="420" y="270" width="7" height="29"
+                  rx="2" fill="#eae6d5"/>
+
+            <rect x="480" y="270" width="7" height="29"
+                  rx="2" fill="#eae6d5"/>
+
+            <rect x="540" y="270" width="7" height="29"
+                  rx="2" fill="#eae6d5"/>
+
+            <rect x="600" y="270" width="7" height="29"
+                  rx="2" fill="#eae6d5"/>
+
+            <rect x="660" y="270" width="7" height="29"
+                  rx="2" fill="#eae6d5"/>
+
+            <rect x="720" y="270" width="7" height="29"
+                  rx="2" fill="#eae6d5"/>
+
+        </svg>
+
+        <img id="campus-photo"
+             class="hero-photo"
+             alt="School campus"
+             hidden>
+
+        <div class="hero-overlay"></div>
+
+        <div id="hero-caption" class="hero-caption">
+            CAMPUS ILLUSTRATION • DEMO
+        </div>
+
+        <div class="dots" aria-hidden="true">
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+        </div>
+
+    </section>
+
+    <!-- Red quick-link tiles -->
+
+    <div class="tiles"
+         aria-label="Decorative quick links">
+
+        <div class="tile">
+
+            <svg aria-hidden="true">
+                <use href="#student"/>
+            </svg>
+
+            Current Students
+
+        </div>
+
+        <div class="tile">
+
+            <svg aria-hidden="true">
+                <use href="#family"/>
+            </svg>
+
+            Parent Portal
+
+        </div>
+
+        <div class="tile">
+
+            <svg aria-hidden="true">
+                <use href="#meal"/>
+            </svg>
+
+            Lunch Menus
+
+        </div>
+
+        <div class="tile">
+
+            <svg aria-hidden="true">
+                <use href="#bus"/>
+            </svg>
+
+            Transportation Services
+
+        </div>
+
+        <div class="tile">
+
+            <svg aria-hidden="true">
+                <use href="#mail"/>
+            </svg>
+
+            Contact Us
+
+        </div>
+
+        <div class="tile">
+
+            <svg aria-hidden="true">
+                <use href="#calendar"/>
+            </svg>
+
+            NPS District Calendar
+
+        </div>
+
+    </div>
+
+    <!-- School news and calendar -->
+
+    <div class="content">
+
+        <section>
+
+            <h2>School News</h2>
+
+            <div class="accent"></div>
+
+            <div class="news-row">
+
+                <div class="date">NOV 06, 2026</div>
+
+                <strong>
+                    Community service scholarship opportunities
+                </strong>
+
+            </div>
+
+            <div class="news-row">
+
+                <div class="date">JUL 15, 2026</div>
+
+                <strong>
+                    Healthcare Academy students prepare for EMT certification
+                </strong>
+
+            </div>
+
+            <div class="news-row">
+
+                <div class="date">MAY 21, 2026</div>
+
+                <strong>
+                    Marine science students launch Atlantic mini boats
+                </strong>
+
+            </div>
+
+            <span class="more">View all news →</span>
+
+            <p class="sample-note">
+                Example news from the student prototype; not a live feed.
+            </p>
+
+        </section>
+
+        <section>
+
+            <h2>Calendar</h2>
+
+            <div class="accent"></div>
+
+            <div class="news-row">
+
+                <div class="date">NOV 25</div>
+
+                <strong>Two-hour early dismissal</strong>
+
+            </div>
+
+            <div class="news-row">
+
+                <div class="date">NOV 26–27</div>
+
+                <strong>Thanksgiving break</strong>
+
+            </div>
+
+            <div class="news-row">
+
+                <div class="date">DEC 15</div>
+
+                <strong>Poinsettia concert</strong>
+
+            </div>
+
+            <span class="more">View full calendar →</span>
+
+            <p class="sample-note">
+                Example calendar from the student prototype; verify current dates.
+            </p>
+
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <strong>Brien McMahon High School</strong>
+
+        <span>
+            300 Highland Avenue<br>
+            Norwalk, CT 06854
+        </span>
+
+    </footer>
+
+</div>
+</main>
+
+<!-- Floating SenatorAI chatbot -->
+
+<section id="chat" aria-label="SenatorAI chat">
+
+    <div class="chat-header">
+
+        <svg class="chat-mark" aria-hidden="true">
+            <use href="#mark"/>
+        </svg>
+
+        <div class="chat-heading">
+
+            <h2>SenatorAI</h2>
+
+            <div id="status" role="status">
+                School information assistant
+            </div>
+
+        </div>
+
+        <button id="minimize"
+                type="button"
+                title="Minimize chat"
+                aria-label="Minimize chat">
+
+            −
+
+        </button>
+
+    </div>
+
+    <!-- Scrollable chat messages -->
+
+    <div id="messages"
+         role="log"
+         aria-live="polite"
+         aria-label="Chat messages">
+
+        <div class="message">
+
+            <div class="author">SENATORAI</div>
+
+            <div class="bubble">Hi! I'm SenatorAI. Ask me about BMHS teachers, courses, clubs, athletics, or the school calendar.</div>
+
+        </div>
+
+        <!-- Suggested questions -->
+
+        <div id="suggestions">
+
+            <div class="try">TRY ASKING</div>
+
+            <button type="button">
+                What clubs can I join?
+            </button>
+
+            <button type="button">
+                What computer science classes are offered?
+            </button>
+
+            <button type="button">
+                When is the next school break?
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Chat input area -->
+
+    <div class="bottom">
+
+        <form id="compose" class="compose">
+
+            <input id="question"
+                   placeholder="Ask about BMHS..."
+                   aria-label="Ask a question about BMHS"
+                   maxlength="1000"
+                   autocomplete="off">
+
+            <button id="send" type="submit">
+                Send ↑
+            </button>
+
+        </form>
+
+        <p class="note">
+            AI can make mistakes. Verify important school information.
+        </p>
+
+        <p class="note">
+            Student prototype • School information assistant
+        </p>
+
+        <p class="note">
+            Please do not enter private student information.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- Button displayed when chat is minimized -->
+
+<button id="launcher"
+        type="button"
+        aria-controls="chat"
+        hidden>
+
+    ✦ Ask SenatorAI
+
+</button>
+
+<script>
+
+// Optional embedded images.
+// Only use images you have permission to publish.
+
+const assets = {
+    homepage: null,
+    logo: null,
+    campus: null
+};
+
+const byId = id => document.getElementById(id);
+
+if (assets.homepage) {
+
+    const image = byId('homepage-image');
+
+    image.src = assets.homepage;
+
+    image.onload = () => {
+
+        image.hidden = false;
+
+        byId('reconstructed').hidden = true;
+    };
+}
+
+if (assets.logo) {
+
+    const image = byId('school-logo');
+
+    image.src = assets.logo;
+
+    image.onload = () => {
+
+        image.hidden = false;
+
+        byId('default-logo').hidden = true;
+    };
+}
+
+if (assets.campus) {
+
+    const image = byId('campus-photo');
+
+    image.src = assets.campus;
+
+    image.onload = () => {
+
+        image.hidden = false;
+
+        byId('campus-art').hidden = true;
+
+        byId('hero-caption').textContent =
+            'BRIEN McMAHON HIGH SCHOOL';
+    };
+}
+
+// Chat interface elements
+
+const chat = byId('chat');
+
+const launcher = byId('launcher');
+
+const messages = byId('messages');
+
+const input = byId('question');
+
+const send = byId('send');
+
+const status = byId('status');
+
+const suggestions = [
+    ...document.querySelectorAll('#suggestions button')
+];
+
+let busy = false;
+
+// Automatically scroll to the latest message
+
+function scrollChat() {
+
+    messages.scrollTop = messages.scrollHeight;
+}
+
+// Add a message bubble
+
+function addMessage(text, user = false) {
+
+    const message = document.createElement('div');
+
+    message.className =
+        'message' + (user ? ' user' : '');
+
+    const author = document.createElement('div');
+
+    author.className = 'author';
+
+    author.textContent =
+        user ? 'YOU' : 'SENATORAI';
+
+    const bubble = document.createElement('div');
+
+    bubble.className = 'bubble';
+
+    bubble.textContent = text;
+
+    message.append(author, bubble);
+
+    messages.append(message);
+
+    scrollChat();
+
+    return message;
+}
+
+// Minimize the chatbot
+
+byId('minimize').addEventListener('click', () => {
+
+    chat.hidden = true;
+
+    launcher.hidden = false;
+
+    launcher.focus();
+});
+
+// Reopen the chatbot
+
+launcher.addEventListener('click', () => {
+
+    chat.hidden = false;
+
+    launcher.hidden = true;
+
+    scrollChat();
+
+    if (!busy) {
+
+        input.focus();
+
+    } else {
+
+        byId('minimize').focus();
+    }
+});
+
+// Send question to the Java server
+
+async function ask(question) {
+
+    question = question.trim();
+
+    if (!question || busy) {
+
+        return;
+    }
+
+    if (new TextEncoder().encode(question).length > 4000) {
+
+        addMessage('Please enter a shorter question.');
+
+        return;
+    }
+
+    busy = true;
+
+    input.value = '';
+
+    input.disabled = true;
+
+    send.disabled = true;
+
+    suggestions.forEach(button => {
+
+        button.disabled = true;
+    });
+
+    status.textContent = 'Generating a response...';
+
+    // Display user question
+
+    addMessage(question, true);
+
+    // Display thinking indicator
+
+    const typing = document.createElement('div');
+
+    typing.className = 'typing';
+
+    typing.textContent = 'SenatorAI is thinking...';
+
+    messages.append(typing);
+
+    scrollChat();
+
+    try {
+
+        // Connect to the existing Java backend
+
+        const response = await fetch('/ask', {
+
+            method: 'POST',
+
+            headers: {
+
+                'Content-Type': 'text/plain; charset=UTF-8',
+
+                'X-SenatorAI': '1'
+            },
+
+            body: question
+        });
+
+        const answer = await response.text();
+
+        typing.remove();
+
+        if (response.ok) {
+
+            addMessage(
+                answer.trim()
+                || 'No response received. Please try again.'
+            );
+
+        } else {
+
+            addMessage(
+                answer.trim()
+                || 'Unable to process your question. Please try again.'
+            );
+        }
+
+    } catch (error) {
+
+        typing.remove();
+
+        addMessage(
+            'Unable to get a response. Please try again.'
+        );
+
+    } finally {
+
+        busy = false;
+
+        status.textContent =
+            'School information assistant';
+
+        input.disabled = false;
+
+        send.disabled = false;
+
+        suggestions.forEach(button => {
+
+            button.disabled = false;
+        });
+
+        if (!chat.hidden) {
+
+            input.focus();
+
+            scrollChat();
+        }
+    }
+}
+
+// Handle Send button and Enter key
+
+byId('compose').addEventListener('submit', event => {
+
+    event.preventDefault();
+
+    ask(input.value);
+});
+
+// Handle suggested questions
+
+suggestions.forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        ask(button.textContent);
+    });
+});
+
+</script>
+
+</body>
+</html>
