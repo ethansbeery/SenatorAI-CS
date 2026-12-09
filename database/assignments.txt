@@ -1,0 +1,5 @@
+FICTIONAL DEMONSTRATION ASSIGNMENTS — NOT REAL CLASSWORK OR DEADLINES
+DEMO ONLY | Java practice: create a console program that reads a number and prints whether it is even or odd. Example criteria: input, condition, correct output and tests.
+DEMO ONLY | ArrayList project: build a simple book inventory that adds, searches and removes titles. Example criteria: methods, data storage, input validation and testing.
+DEMO ONLY | AI evaluation activity: compare responses to a set of questions and record factual errors, bias or uncertainty. Example criteria: repeatable tests and reflection.
+DEMO ONLY | RAG project: organize text files, retrieve relevant records, send context to a language model, evaluate responses and explain limitations. No actual submission deadline is supplied.

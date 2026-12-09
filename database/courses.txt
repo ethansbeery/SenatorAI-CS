@@ -1,0 +1,6 @@
+COURSE OVERVIEWS — GENERAL EDUCATIONAL DESCRIPTIONS, NOT VERIFIED LOCAL SYLLABI
+CS 1 (Computer Science 1): introductory programming, problem solving, variables, conditionals and loops are typical topics; actual language and syllabus are not confirmed. The supplied pathway chart shows CS 1 as a half-year course alongside Intro to AI.
+Intro to AI (Introduction to Artificial Intelligence): typical topics include machine learning, data, AI applications, limitations and ethics; the exact local syllabus is not confirmed. The supplied chart shows it as a half-year course alongside CS 1.
+AP Computer Science A (AP CSA): generally focuses on Java programming, object-oriented design, algorithms, arrays and collections. Local prerequisites, pacing and assessment are not confirmed.
+IB Computer Science HL (Higher Level): the supplied chart shows Year 1 in grade 11 and Year 2 in grade 12. Higher Level generally covers computer science in greater depth than Standard Level; exact class syllabus is not provided.
+IB Computer Science SL (Standard Level): the supplied chart shows Year 1 in grade 11 and Year 2 in grade 12. Standard Level is an IB computer science course; exact class syllabus is not provided.

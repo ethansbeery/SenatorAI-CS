@@ -1,0 +1,7 @@
+GENERAL COMPUTER SCIENCE STUDY TOPICS — NOT A VERIFIED CLASS UNIT ORDER
+Java fundamentals: variables, data types, arithmetic, strings, input and output, conditionals, loops and methods.
+Object-oriented programming: classes define structure and behavior; objects are instances; encapsulation groups state and methods; inheritance and polymorphism support reuse and abstraction.
+Data structures: arrays store fixed-length indexed values; ArrayList is a resizable list; HashMap maps keys to values; stacks and queues organize retrieval order.
+Algorithms: searching, sorting, recursion, decomposition, testing, tracing, debugging and time complexity.
+Artificial intelligence: models learn patterns from data; training differs from inference; generative AI can produce inaccurate information; retrieval-augmented generation supplies external information as context to a language model.
+Software projects: define a problem, design a solution, implement, test against success criteria and evaluate limitations.

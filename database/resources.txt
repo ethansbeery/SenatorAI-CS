@@ -1,0 +1,4 @@
+GENERAL LEARNING RESOURCES — NOT OFFICIAL CLASS ASSIGNMENTS
+Java documentation: https://docs.oracle.com/en/java/ — language and standard library reference.
+Java learning resources: https://dev.java/learn/ — tutorials and language fundamentals.
+For revision, trace sample code by hand, test edge cases, and explain why a solution works. For official class resources, use the materials provided by Ms. Medina.
