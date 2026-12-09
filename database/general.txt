@@ -1,0 +1,5 @@
+CLASS INFORMATION
+SenatorAI-CS is an unofficial student project for Ms. Medina's computer science classes at Brien McMahon High School (BMHS).
+Teacher: Paula Medina | Computer Science Teacher | School contact: medinap@norwalkps.org (from original school staff directory; confirm current contact with school).
+Scope: Computer science courses, course pathways, general programming explanations, and clearly identified fictional classroom examples. This is not an official course registration service.
+For actual assignments, deadlines, grades, classroom rules or prerequisites, ask Ms. Medina or consult her official class materials. No actual assignment calendar or grading policy was provided.
