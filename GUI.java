@@ -28,12 +28,12 @@ public class GUI extends JFrame {
     private JLabel status;
     private JPanel typing;
 
-    private boolean open = true;
+    private boolean open = false;
     private boolean busy = false;
 
     public GUI() {
 
-        super("BMHS | SenatorAI — Student Prototype");
+        super("BMHS Computer Science | SenatorAI-CS");
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(1280, 820);
@@ -47,9 +47,7 @@ public class GUI extends JFrame {
         // Load a real homepage screenshot if available
         BufferedImage snapshot = load("homepage.png");
 
-        JComponent page = snapshot == null
-                ? buildPage()
-                : new ScreenshotPage(snapshot);
+        JComponent page = buildPage();
 
         pageScroll = new JScrollPane(
                 page,
@@ -68,7 +66,7 @@ public class GUI extends JFrame {
 
         // Button to reopen minimized chat
         launcher = button(
-                "✦ Ask SenatorAI", NAVY, Color.WHITE
+                "✦ Ask SenatorAI-CS", NAVY, Color.WHITE
         );
 
         launcher.setFont(font(Font.BOLD, 15));
@@ -263,271 +261,37 @@ public class GUI extends JFrame {
 
     // Reconstructed BMHS homepage
     private JPanel buildPage() {
-
         JPanel page = vertical(Color.WHITE);
-
-        // District navigation
-        JPanel utility = panel(new BorderLayout(), NAVY);
-
-        utility.setBorder(new EmptyBorder(0, 24, 0, 24));
-
-        JLabel district = label(
-                "District Home  ▾",
-                12, Font.BOLD, Color.WHITE
-        );
-
-        utility.add(district, BorderLayout.WEST);
-
-        JPanel right = panel(
-                new FlowLayout(FlowLayout.RIGHT, 10, 8),
-                NAVY
-        );
-
-        String[] utilities = {
-                "Student Registration",
-                "Employment",
-                "Quick Links  ▾",
-                "Search  ⌕"
+        page.setBorder(new EmptyBorder(24, 24, 24, 24));
+        section(page, "Brien McMahon High School | Computer Science");
+        page.add(label("Ms. Medina • SenatorAI-CS", 17, Font.BOLD, MUTED));
+        page.add(Box.createVerticalStrut(20));
+        section(page, "Course pathways");
+        String[] headings = {"Grade 9", "Grade 10", "Grade 11", "Grade 12"};
+        String[][] pathways = {
+            {"CS 1 + Intro to AI", "AP CS A", "IB CS HL Year 1", "IB CS HL Year 2"},
+            {"—", "CS 1 + Intro to AI", "IB CS HL Year 1", "IB CS HL Year 2"},
+            {"—", "AP CS A", "IB CS HL Year 1", "IB CS HL Year 2"},
+            {"—", "—", "CS 1 + Intro to AI", "AP CS A"},
+            {"—", "—", "IB CS SL Year 1", "IB CS SL Year 2"},
+            {"—", "—", "—", "CS 1 + Intro to AI"},
+            {"—", "—", "—", "AP CS A"}
         };
-
-        for (String s : utilities) {
-            right.add(nav(s, Color.WHITE, 12));
-        }
-
-        utility.add(right, BorderLayout.EAST);
-
-        height(utility, 39);
-        page.add(utility);
-
-        // School branding
-        JPanel branding = panel(
-                new BorderLayout(12, 0), Color.WHITE
-        );
-
-        branding.setBorder(
-                new EmptyBorder(11, 27, 11, 27)
-        );
-
-        branding.add(
-                new Mark(load("school-logo.png"), 102, 76),
-                BorderLayout.WEST
-        );
-
-        JPanel title = vertical(Color.WHITE);
-
-        title.add(Box.createVerticalGlue());
-
-        title.add(label(
-                "Brien McMahon High School",
-                32, Font.BOLD, NAVY
-        ));
-
-        title.add(Box.createVerticalStrut(5));
-
-        title.add(label(
-                "NORWALK PUBLIC SCHOOLS",
-                12, Font.BOLD, MUTED
-        ));
-
-        title.add(Box.createVerticalGlue());
-
-        branding.add(title, BorderLayout.CENTER);
-
-        height(branding, 105);
-        page.add(branding);
-
-        // Main navigation bar
-        JPanel navigation = panel(
-                new GridLayout(1, 5), NAVY
-        );
-
-        String[] navigationLinks = {
-                "About",
-                "For Families",
-                "For Students",
-                "Academics",
-                "Activities"
+        JTable table = new JTable(pathways, headings) {
+            @Override public boolean isCellEditable(int row, int col) { return false; }
         };
-
-        for (String s : navigationLinks) {
-
-            JLabel l = label(
-                    s + "  ▾",
-                    15, Font.BOLD, Color.WHITE
-            );
-
-            l.setHorizontalAlignment(SwingConstants.CENTER);
-
-            l.setBorder(new MatteBorder(
-                    0, 0, 0, 1,
-                    new Color(48, 68, 92)
-            ));
-
-            navigation.add(l);
-        }
-
-        height(navigation, 52);
-        page.add(navigation);
-
-        // Main campus image
-        Hero hero = new Hero(load("campus.jpg"));
-
-        height(hero, 350);
-        page.add(hero);
-
-        // Red quick-link buttons
-        JPanel links = panel(
-                new GridLayout(1, 6), RED
-        );
-
-        String[] names = {
-                "Current Students",
-                "Parent Portal",
-                "Lunch Menus",
-                "Transportation Services",
-                "Contact Us",
-                "NPS District Calendar"
-        };
-
-        String[] symbols = {
-                "student",
-                "family",
-                "meal",
-                "bus",
-                "mail",
-                "calendar"
-        };
-
-        for (int i = 0; i < names.length; i++) {
-
-            JPanel tile = vertical(RED);
-
-            tile.setBorder(new MatteBorder(
-                    0, 0, 0, 1,
-                    new Color(224, 96, 107)
-            ));
-
-            tile.add(Box.createVerticalGlue());
-
-            Glyph icon = new Glyph(symbols[i], Color.WHITE);
-
-            icon.setAlignmentX(0.5f);
-            tile.add(icon);
-
-            tile.add(Box.createVerticalStrut(8));
-
-            JLabel name = label(
-                    "<html><center>" + names[i]
-                            + "</center></html>",
-                    13, Font.BOLD, Color.WHITE
-            );
-
-            name.setHorizontalAlignment(
-                    SwingConstants.CENTER
-            );
-
-            name.setMaximumSize(name.getPreferredSize());
-            name.setAlignmentX(0.5f);
-
-            tile.add(name);
-            tile.add(Box.createVerticalGlue());
-
-            links.add(tile);
-        }
-
-        height(links, 112);
-        page.add(links);
-
-        // News and calendar section
-        JPanel content = panel(
-                new GridLayout(1, 2, 36, 0),
-                Color.WHITE
-        );
-
-        content.setBorder(
-                new EmptyBorder(27, 32, 30, 32)
-        );
-
-        JPanel news = vertical(Color.WHITE);
-
-        section(news, "School News");
-
-        news.add(newsRow(
-                "NOV 06, 2026",
-                "Community service scholarship opportunities"
-        ));
-
-        news.add(newsRow(
-                "JUL 15, 2026",
-                "Healthcare Academy students prepare for EMT certification"
-        ));
-
-        news.add(newsRow(
-                "MAY 21, 2026",
-                "Marine science students launch Atlantic mini boats"
-        ));
-
-        news.add(label(
-                "View all news  →",
-                13, Font.BOLD, RED
-        ));
-
-        JPanel calendar = vertical(Color.WHITE);
-
-        section(calendar, "Calendar");
-
-        calendar.add(newsRow(
-                "NOV 25",
-                "Two-hour early dismissal"
-        ));
-
-        calendar.add(newsRow(
-                "NOV 26–27",
-                "Thanksgiving break"
-        ));
-
-        calendar.add(newsRow(
-                "DEC 15",
-                "Poinsettia concert"
-        ));
-
-        calendar.add(label(
-                "View full calendar  →",
-                13, Font.BOLD, RED
-        ));
-
-        content.add(news);
-        content.add(calendar);
-
-        height(content, 320);
-        page.add(content);
-
-        // Website footer
-        JPanel footer = panel(new BorderLayout(), NAVY);
-
-        footer.setBorder(
-                new EmptyBorder(24, 32, 24, 32)
-        );
-
-        footer.add(
-                label(
-                        "Brien McMahon High School",
-                        21, Font.BOLD, Color.WHITE
-                ),
-                BorderLayout.WEST
-        );
-
-        JLabel info = label(
-                "<html>300 Highland Avenue<br>"
-                        + "Norwalk, CT 06854</html>",
-                13, Font.PLAIN, Color.WHITE
-        );
-
-        footer.add(info, BorderLayout.EAST);
-
-        height(footer, 112);
-        page.add(footer);
-
+        table.setRowHeight(34);
+        JScrollPane pane = new JScrollPane(table);
+        pane.setAlignmentX(0);
+        pane.setPreferredSize(new Dimension(700, 270));
+        pane.setMaximumSize(new Dimension(Integer.MAX_VALUE, 270));
+        page.add(pane);
+        page.add(Box.createVerticalStrut(12));
+        JTextArea notes = new JTextArea("CS 1 and Intro to AI are each half-year courses. Confirm actual placement and prerequisites with Ms. Medina. Example assignments, dates and policies are fictional. The browser version also includes the original chart photograph and grade filters.");
+        notes.setEditable(false); notes.setLineWrap(true); notes.setWrapStyleWord(true);
+        notes.setFont(font(Font.PLAIN,14)); notes.setBackground(Color.WHITE);
+        notes.setAlignmentX(0); notes.setMaximumSize(new Dimension(Integer.MAX_VALUE,90));
+        page.add(notes);
         return page;
     }
 
@@ -614,7 +378,7 @@ public class GUI extends JFrame {
         ));
 
         status = label(
-                "School information assistant",
+                "Computer science assistant",
                 11, Font.PLAIN,
                 new Color(213, 224, 239)
         );
@@ -675,9 +439,7 @@ public class GUI extends JFrame {
         // Welcome message
         addMessage(
                 false,
-                "Hi! I'm SenatorAI. Ask me about BMHS "
-                        + "teachers, courses, clubs, athletics, "
-                        + "or the school calendar."
+                "Hi! I'm SenatorAI-CS. Ask about computer science courses, pathways, programming or fictional demo class materials."
         );
 
         // Suggested questions
@@ -695,9 +457,9 @@ public class GUI extends JFrame {
         suggestions.add(ask);
 
         String[] prompts = {
-                "What clubs can I join?",
+                "What courses can I start in grade 10?",
                 "What computer science classes are offered?",
-                "When is the next school break?"
+                "Explain the difference between IB CS SL and HL."
         };
 
         for (String prompt : prompts) {
@@ -757,7 +519,7 @@ public class GUI extends JFrame {
                     q.setFont(getFont());
 
                     q.drawString(
-                            "Ask about BMHS...",
+                            "Ask about computer science...",
                             getInsets().left,
                             (getHeight()
                                     + q.getFontMetrics().getAscent()
@@ -772,7 +534,7 @@ public class GUI extends JFrame {
         input.setFont(font(Font.PLAIN, 14));
 
         input.setToolTipText(
-                "Ask a question about BMHS"
+                "Ask a computer science question"
         );
 
         input.setBorder(new CompoundBorder(
@@ -790,7 +552,7 @@ public class GUI extends JFrame {
         bottom.add(compose);
 
         JLabel note = label(
-                "AI can make mistakes. Verify important school information.",
+                "AI can make mistakes. Verify course details with Ms. Medina.",
                 10, Font.PLAIN, MUTED
         );
 
@@ -1004,7 +766,7 @@ public class GUI extends JFrame {
                 busy = false;
 
                 status.setText(
-                        "School information assistant"
+                        "Computer science assistant"
                 );
 
                 input.setEnabled(true);
