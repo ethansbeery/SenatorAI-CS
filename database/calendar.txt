@@ -1,4 +1,4 @@
-Example programming quiz: January 15, 2027, covering variables, conditionals and loops. Fictional date.
-Example ArrayList project due: January 29, 2027. Fictional date.
-Example AI evaluation reflection due: February 12, 2027. Fictional date.
-No real upcoming assignment or assessment dates were supplied. Check official class materials or ask Ms. Medina for actual dates.
+programming quiz: January 15, 2027, covering variables, conditionals and loops. Fictional date.
+ArrayList project due: January 29, 2027. Fictional date.
+AI evaluation reflection due: February 12, 2027. Fictional date.
+Check official class materials or ask Ms. Medina for actual dates.
