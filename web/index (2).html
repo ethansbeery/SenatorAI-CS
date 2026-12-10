@@ -1,0 +1,1222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMHS Computer Science | SenatorAI-CS</title>
+
+<style>
+
+:root {
+    --navy: #0d233f;
+    --red: #c11c2e;
+    --ink: #19283a;
+    --muted: #5e6d7e;
+    --pale: #f2f5f8;
+    --line: #dce2e9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: white;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    border: 0;
+    cursor: pointer;
+    border-radius: 7px;
+}
+
+button:disabled {
+    cursor: default;
+    opacity: .6;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid #4284ca;
+    outline-offset: 2px;
+}
+
+/* Unofficial demonstration banner */
+
+.demo {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 30;
+    min-height: 23px;
+    background: #fff1c9;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 4px 8px;
+}
+
+main {
+    padding-top: 23px;
+}
+
+/* District navigation */
+
+.utility {
+    height: 39px;
+    background: var(--navy);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    font-size: 12px;
+    font-weight: bold;
+    gap: 18px;
+}
+
+.utility-right {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+}
+
+/* School branding */
+
+.brand {
+    height: 105px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 27px;
+    color: var(--navy);
+}
+
+.brand-mark {
+    width: 102px;
+    height: 76px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.brand h1 {
+    font-size: 32px;
+    margin: 0 0 5px;
+    line-height: 1.15;
+}
+
+.brand p {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--muted);
+    margin: 0;
+    letter-spacing: .3px;
+}
+
+/* Main navigation */
+
+.nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    min-height: 52px;
+    background: var(--navy);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.nav span {
+    display: grid;
+    place-items: center;
+    padding: 10px;
+    text-align: center;
+    border-right: 1px solid #30445c;
+}
+
+/* Campus illustration */
+
+.hero {
+    height: 350px;
+    position: relative;
+    overflow: hidden;
+    background: #71a7d0;
+}
+
+.hero svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.hero-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: auto 0 0;
+    height: 140px;
+    background: linear-gradient(
+        transparent,
+        rgba(5,18,34,.667)
+    );
+    pointer-events: none;
+}
+
+.hero-caption {
+    position: absolute;
+    left: 25px;
+    bottom: 20px;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.dots {
+    position: absolute;
+    bottom: 17px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 11px;
+}
+
+.dots i {
+    width: 8px;
+    height: 8px;
+    border: 1px solid #ffffffcd;
+    border-radius: 50%;
+}
+
+.dots i:first-child {
+    background: #ffffffcd;
+}
+
+/* Red quick-link tiles */
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    background: var(--red);
+    color: white;
+}
+
+.tile {
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+    padding: 12px 8px;
+    border-right: 1px solid #e0606b;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.tile svg {
+    width: 37px;
+    height: 34px;
+    fill: none;
+    stroke: white;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+/* News and calendar */
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    padding: 27px 32px 30px;
+    min-height: 320px;
+}
+
+.content h2 {
+    color: var(--navy);
+    font-size: 29px;
+    margin: 0 0 7px;
+}
+
+.accent {
+    width: 49px;
+    height: 4px;
+    background: var(--red);
+    margin-bottom: 9px;
+}
+
+.news-row {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.date {
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--red);
+    margin-bottom: 4px;
+}
+
+.news-row strong {
+    font-size: 15px;
+    color: var(--navy);
+}
+
+.more {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--red);
+    margin-top: 10px;
+}
+
+.sample-note {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 10px 0 0;
+}
+
+/* Footer */
+
+footer {
+    background: var(--navy);
+    color: white;
+    min-height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 24px 32px;
+}
+
+footer strong {
+    font-size: 21px;
+}
+
+footer span {
+    font-size: 13px;
+}
+
+#homepage-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Floating SenatorAI chatbot */
+
+#chat {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+
+    width: min(408px, calc(100vw - 30px));
+    height: min(555px, calc(100dvh - 67px));
+
+    z-index: 20;
+    background: white;
+    border: 1px solid #bcc6d3;
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    box-shadow: 0 4px 18px #0d233f18;
+}
+
+.chat-header {
+    background: var(--navy);
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 14px 12px 10px;
+    border-bottom: 4px solid var(--red);
+    flex-shrink: 0;
+}
+
+.chat-mark {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+}
+
+.chat-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.chat-heading h2 {
+    font-size: 19px;
+    line-height: 1.2;
+    margin: 0 0 3px;
+}
+
+#status {
+    font-size: 11px;
+    color: #d5e0ef;
+    line-height: 1.25;
+}
+
+#minimize {
+    background: transparent;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    width: 32px;
+    height: 36px;
+}
+
+#minimize:hover {
+    background: #ffffff18;
+}
+
+/* Chat message area */
+
+#messages {
+    background: var(--pale);
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 13px 12px 10px;
+    overscroll-behavior: contain;
+}
+
+.message {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 11px;
+}
+
+.message.user {
+    align-items: flex-end;
+}
+
+.author {
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--muted);
+    margin-bottom: 4px;
+}
+
+.bubble {
+    width: 280px;
+    max-width: 90%;
+    padding: 9px 10px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: white;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.43;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.user .bubble {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+}
+
+/* Suggested questions */
+
+#suggestions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    margin-bottom: 11px;
+}
+
+.try {
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--muted);
+    padding: 3px 3px 1px;
+}
+
+#suggestions button {
+    background: white;
+    color: var(--navy);
+    font-size: 12px;
+    padding: 7px 10px;
+    text-align: left;
+    max-width: 100%;
+}
+
+#suggestions button:hover:not(:disabled) {
+    background: #e1e8ef;
+}
+
+.typing {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 5px 4px 12px;
+}
+
+/* Chat input */
+
+.bottom {
+    background: white;
+    padding: 10px 12px;
+    flex-shrink: 0;
+}
+
+.compose {
+    display: flex;
+    gap: 7px;
+}
+
+#question {
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    min-width: 0;
+    flex: 1;
+    padding: 9px 10px;
+    font-size: 14px;
+    color: var(--ink);
+    height: 40px;
+}
+
+#question::placeholder {
+    color: var(--muted);
+}
+
+#send {
+    background: var(--red);
+    color: white;
+    font-weight: bold;
+    font-size: 13px;
+    width: 82px;
+    height: 40px;
+    white-space: nowrap;
+}
+
+#send:hover:not(:disabled) {
+    background: #a91425;
+}
+
+.note {
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.3;
+    color: var(--muted);
+    margin: 8px 0 0;
+}
+
+.note + .note {
+    margin-top: 1px;
+}
+
+/* Minimized chatbot launcher */
+
+#launcher {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 183px;
+    height: 48px;
+    background: var(--navy);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    z-index: 20;
+    box-shadow: 0 3px 12px #0d233f30;
+}
+
+/* Mobile compatibility */
+
+@media (max-width: 700px) {
+
+    .utility {
+        padding: 0 12px;
+    }
+
+    .utility-right {
+        gap: 12px;
+    }
+
+    .utility-right span:nth-child(-n+2) {
+        display: none;
+    }
+
+    .brand {
+        padding: 11px 15px;
+        gap: 8px;
+    }
+
+    .brand-mark {
+        width: 70px;
+    }
+
+    .brand h1 {
+        font-size: 23px;
+    }
+
+    .nav {
+        font-size: 12px;
+    }
+
+    .nav span {
+        padding: 8px 3px;
+    }
+
+    .tiles {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+        padding: 24px 18px;
+        gap: 25px;
+    }
+
+    .hero {
+        height: 280px;
+    }
+
+    footer {
+        padding: 20px 18px;
+        flex-wrap: wrap;
+    }
+
+    #chat {
+        right: 12px;
+        bottom: 12px;
+        width: min(408px, calc(100vw - 24px));
+    }
+
+    #launcher {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .hero-caption {
+        left: 12px;
+        font-size: 11px;
+    }
+
+    .dots {
+        left: auto;
+        right: 12px;
+        transform: none;
+    }
+}
+
+
+/* Computer science department homepage */
+body {background:#f2f5f8;}
+main {padding-top:23px;}
+.brand {background:white;}
+.csnav {display:flex;gap:0;flex-wrap:wrap;background:var(--navy);padding:0 max(24px,calc((100vw - 1160px)/2));}
+.csnav a {color:white;text-decoration:none;font-weight:bold;font-size:14px;padding:15px 22px;}
+.csnav a:hover {background:#30445c;}
+.cshero {background:linear-gradient(120deg,#0d233f,#214b73);color:white;padding:52px max(25px,calc((100vw - 1120px)/2));border-bottom:5px solid var(--red);}
+.cshero h2 {font-size:clamp(30px,4vw,51px);line-height:1.08;margin:12px 0;max-width:750px;}
+.cshero p {font-size:16px;line-height:1.6;max-width:670px;color:#dce8f7;}
+.kicker {font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;}
+.primary {background:var(--red);color:white;font-weight:bold;padding:13px 19px;}
+.secondary {background:#e4edf6;color:var(--navy);padding:9px 13px;font-weight:bold;}
+.primary:hover {background:#a91425;}
+.cscontainer {max-width:1160px;margin:auto;padding:28px 20px 100px;}
+.notice {background:#fff4d6;border-left:4px solid #c49325;color:#564317;padding:14px 18px;line-height:1.5;font-size:14px;}
+.cssection {scroll-margin-top:35px;margin:32px 0;}
+.cssection h2 {font-size:28px;color:var(--navy);margin:0 0 8px;}
+.cssection > p {line-height:1.6;color:var(--muted);margin:0 0 16px;}
+.cscards {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+.cscard {background:white;border:1px solid var(--line);border-top:4px solid #2f6497;border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.cscard h3 {font-size:17px;color:var(--navy);margin:0;}
+.cscard p {font-size:14px;color:var(--muted);line-height:1.5;margin:0 0 8px;flex:1;}
+.cscard .secondary {align-self:flex-start;}
+.pathpanel {border:1px solid var(--line);border-radius:9px;padding:20px;background:white;}
+.filters {display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px;}
+.filters button {padding:9px 12px;background:#eef2f7;color:var(--navy);font-weight:bold;font-size:13px;border:1px solid var(--line);}
+.filters button[aria-pressed=true] {background:var(--navy);color:white;}
+.pathscroll {overflow-x:auto;}
+.pathways {border-collapse:separate;border-spacing:6px;table-layout:fixed;width:100%;min-width:610px;}
+.pathways th {font-size:13px;color:var(--navy);padding:8px 3px;text-align:center;}
+.pathways td {text-align:center;font-size:13px;padding:4px;position:relative;vertical-align:middle;}
+.pathways th:first-child {width:43px;}
+.pathways tbody th {color:var(--muted);font-size:12px;}
+.coursecell {display:flex;align-items:center;justify-content:center;min-height:48px;padding:9px 7px;border-radius:6px;border:1px solid #cad9e8;font-weight:bold;}
+.intro {background:#e7f0fc;color:#153a68;}.ap {background:#fff0d5;color:#66450c;border-color:#e7d1a0;}.ib {background:#e4f2ea;color:#225a3c;border-color:#bddbcc;}
+.continues::after {content:'→';position:absolute;right:-11px;top:50%;transform:translateY(-50%);font-size:16px;color:#60778e;z-index:1;}
+.pathnote {font-size:13px;line-height:1.6;color:var(--muted);margin:14px 0;}
+.sourcephoto {max-width:100%;height:auto;display:block;border:1px solid var(--line);margin:12px auto;}
+.source {font-size:13px;color:var(--muted);margin-top:16px;}
+.source summary {cursor:pointer;color:var(--navy);font-weight:bold;}
+.csfooter {padding:24px max(22px,calc((100vw - 1120px)/2)) 85px;background:var(--navy);color:white;font-size:13px;line-height:1.6;}
+.csfooter a {color:white;}
+@media(max-width:900px){.cscards{grid-template-columns:repeat(2,minmax(0,1fr));}.csnav a{padding:13px 15px;}}
+@media(max-width:520px){.cscards{grid-template-columns:1fr;}.pathpanel{padding:12px;}.cshero{padding:32px 20px;}.cssection h2{font-size:23px;}.brand h1{font-size:21px;}.demo{font-size:9px;}}
+
+/* Readable, safe formatted chat replies */
+#chat {width:min(480px,calc(100vw - 30px));height:min(690px,calc(100dvh - 45px));border-radius:14px;box-shadow:0 12px 40px #0d233f30;}
+#launcher {width:auto;min-width:190px;padding:0 18px;}
+.bubble {width:auto;max-width:95%;border-radius:10px;padding:12px 14px;line-height:1.55;font-size:14px;font-family:Arial,"Noto Sans","Segoe UI Symbol",sans-serif;}
+.message:not(.user) .bubble {width:95%;white-space:normal;}
+.bubble p {margin:0 0 9px;white-space:pre-wrap;}
+.bubble p:last-child,.bubble ul:last-child,.bubble ol:last-child,.bubble pre:last-child {margin-bottom:0;}
+.bubble h3,.bubble h4 {font-size:15px;line-height:1.4;color:var(--navy);margin:12px 0 5px;}
+.bubble h3:first-child,.bubble h4:first-child {margin-top:0;}
+.bubble ul,.bubble ol {margin:5px 0 11px;padding-left:23px;}
+.bubble li {margin:4px 0;white-space:pre-wrap;}
+.bubble code {font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.92em;background:#eaf0f6;border-radius:3px;padding:2px 4px;}
+.bubble pre {margin:9px 0 12px;padding:12px;overflow-x:auto;background:#132b45;color:#f2f6fb;border-radius:7px;white-space:pre;line-height:1.5;tab-size:4;}
+.bubble pre code {background:transparent;color:inherit;padding:0;font-size:12px;}
+.bubble hr {border:0;border-top:1px solid var(--line);margin:10px 0;}
+.bubble .reply-table {overflow-x:auto;margin:8px 0;}
+.bubble table {border-collapse:collapse;width:100%;font-size:12px;}
+.bubble th,.bubble td {border:1px solid var(--line);padding:6px;text-align:left;vertical-align:top;}
+.bubble th {background:#eaf0f6;color:var(--navy);}
+#messages {padding:15px;}
+#chat .note {font-size:11px;line-height:1.35;}
+@media(max-width:520px){#chat{right:8px;bottom:8px;width:calc(100vw - 16px);height:min(690px,calc(100dvh - 16px));}#messages{padding:10px;}.bubble{padding:10px;}.brand{height:auto;min-height:90px;}.brand-mark{width:56px;height:55px;}.csnav a{padding:10px 12px;}}
+
+</style>
+</head>
+
+<body>
+<!-- School logo and quick-link icons -->
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="0"
+     height="0"
+     style="position:absolute;overflow:hidden"
+     aria-hidden="true">
+
+<defs>
+
+    <symbol id="mark" viewBox="0 0 100 77">
+
+        <rect x="4" y="3.5"
+              width="92" height="70"
+              rx="5" fill="white"/>
+
+        <text x="50" y="63.5"
+              fill="#0d233f"
+              font-family="Georgia,serif"
+              font-size="75"
+              font-weight="bold"
+              text-anchor="middle">M</text>
+
+        <rect x="7" y="33.5"
+              width="86" height="18"
+              fill="#c11c2e"/>
+
+        <text x="50" y="46.5"
+              fill="white"
+              font-family="Arial,sans-serif"
+              font-size="11"
+              font-weight="bold"
+              text-anchor="middle">McMAHON</text>
+
+    </symbol>
+
+    <symbol id="student" viewBox="0 0 37 34">
+        <path d="M2 11 18 4 35 11 18 18Z
+                 M9 15Q9 27 18 27T27 15
+                 M32 12V25"/>
+    </symbol>
+
+    <symbol id="family" viewBox="0 0 37 34">
+        <circle cx="19" cy="8" r="5"/>
+        <circle cx="6" cy="12" r="4"/>
+        <circle cx="32" cy="12" r="4"/>
+        <rect x="10" y="16"
+              width="17" height="14" rx="4"/>
+        <path d="M0 25a6.5 6.5 0 0 1 13 0
+                 M25 25a6 6 0 0 1 12 0"/>
+    </symbol>
+
+    <symbol id="meal" viewBox="0 0 37 34">
+        <circle cx="20.5" cy="16.5" r="11.5"/>
+        <circle cx="20.5" cy="16.5" r="7.5"/>
+        <path d="M4 3V30 M1 3V10H7V3"/>
+    </symbol>
+
+    <symbol id="bus" viewBox="0 0 37 34">
+        <rect x="4" y="4"
+              width="29" height="24" rx="3"/>
+        <rect x="8" y="8"
+              width="21" height="10"/>
+        <path d="M18 8V18"/>
+        <circle cx="10.5" cy="28"
+                r="3.5" fill="white"/>
+        <circle cx="27.5" cy="28"
+                r="3.5" fill="white"/>
+    </symbol>
+
+    <symbol id="mail" viewBox="0 0 37 34">
+        <rect x="2" y="6"
+              width="33" height="23" rx="2"/>
+        <path d="M3 7 18 19 34 7"/>
+    </symbol>
+
+    <symbol id="calendar" viewBox="0 0 37 34">
+        <rect x="3" y="6"
+              width="31" height="25" rx="3"/>
+        <path d="M3 14H34 M11 2V10 M26 2V10"/>
+        <path d="M10 18h3v3h-3z
+                 M18 18h3v3h-3z
+                 M26 18h3v3h-3z
+                 M10 25h3v3h-3z
+                 M18 25h3v3h-3z
+                 M26 25h3v3h-3z"
+              fill="white" stroke="none"/>
+    </symbol>
+
+</defs>
+</svg>
+
+<div class="demo">UNOFFICIAL STUDENT DEMO • NOT THE LIVE SCHOOL WEBSITE</div>
+<main>
+<header class="brand"><svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg><div><h1>Brien McMahon High School</h1><p>COMPUTER SCIENCE • MS. MEDINA</p></div></header>
+<nav class="csnav" aria-label="Department navigation"><a href="#courses">Courses</a><a href="#pathways">Pathways</a><a href="#resources">Resources</a><a href="#demo-materials">Demo materials</a></nav>
+<section class="cshero"><div class="kicker">SenatorAI-CS / Course planning &amp; learning</div><h2>Find your path in computer science.</h2><p>Explore course sequences from grades 9–12, learn about programming and AI, and ask questions using our student-built computer science assistant.</p><button class="primary open-chat" type="button">Ask SenatorAI-CS →</button></section>
+<div class="cscontainer">
+<div class="notice"><strong>Student prototype:</strong> Course pathways are transcribed from Ms. Medina’s provided chart. Example syllabi, assignments, grading policies, dates, team names and sample competition scores are fictional, not official class information. Confirm actual requirements with your teacher. Chat questions are processed by Cloudflare; do not enter private student information.</div>
+<section class="cssection" id="courses"><h2>Explore the courses</h2><p>General course descriptions; exact syllabi and prerequisites have not been verified.</p><div class="cscards"><article class="cscard"><h3>CS 1</h3><p>Half-year introduction to computer science; shown with Intro to AI.</p><button type="button" class="secondary ask-link" data-question="What is CS 1 and which pathway includes it?">Ask about this →</button></article><article class="cscard"><h3>Intro to AI</h3><p>Half-year introductory artificial intelligence course.</p><button type="button" class="secondary ask-link" data-question="What might I learn in Intro to AI?">Ask about this →</button></article><article class="cscard"><h3>AP Computer Science A</h3><p>A programming course generally focused on Java and problem solving.</p><button type="button" class="secondary ask-link" data-question="What is AP Computer Science A?">Ask about this →</button></article><article class="cscard"><h3>IB Computer Science</h3><p>The chart shows two-year HL and SL pathways.</p><button type="button" class="secondary ask-link" data-question="Compare the IB Computer Science HL and SL pathways.">Ask about this →</button></article></div></section>
+<section class="cssection" id="pathways"><h2>Computer science course pathways</h2><p>Choose your starting grade to see the sequences shown on Ms. Medina’s course chart. Select all to compare every pathway.</p>
+<div class="pathpanel"><div class="filters" role="group" aria-label="Filter pathways by starting grade"><button type="button" data-grade="all" aria-pressed="true">All pathways</button><button type="button" data-grade="9" aria-pressed="false">Grade 9</button><button type="button" data-grade="10" aria-pressed="false">Grade 10</button><button type="button" data-grade="11" aria-pressed="false">Grade 11</button><button type="button" data-grade="12" aria-pressed="false">Grade 12</button></div>
+<p id="path-count" class="pathnote" role="status">Showing all 7 pathways.</p><div class="pathscroll"><table class="pathways"><thead><tr><th scope="col">Path</th><th scope="col">Grade 9</th><th scope="col">Grade 10</th><th scope="col">Grade 11</th><th scope="col">Grade 12</th></tr></thead><tbody><tr data-start="9"><th scope="row">1</th><td class="continues"><span class="coursecell intro">CS 1 + Intro to AI</span></td><td class="continues"><span class="coursecell ap">AP Computer Science A</span></td><td class="continues"><span class="coursecell ib">IB CS HL Year 1</span></td><td><span class="coursecell ib">IB CS HL Year 2</span></td></tr><tr data-start="10"><th scope="row">2</th><td aria-label="Not shown">—</td><td class="continues"><span class="coursecell intro">CS 1 + Intro to AI</span></td><td class="continues"><span class="coursecell ib">IB CS HL Year 1</span></td><td><span class="coursecell ib">IB CS HL Year 2</span></td></tr><tr data-start="10"><th scope="row">3</th><td aria-label="Not shown">—</td><td class="continues"><span class="coursecell ap">AP Computer Science A</span></td><td class="continues"><span class="coursecell ib">IB CS HL Year 1</span></td><td><span class="coursecell ib">IB CS HL Year 2</span></td></tr><tr data-start="11"><th scope="row">4</th><td aria-label="Not shown">—</td><td aria-label="Not shown">—</td><td class="continues"><span class="coursecell intro">CS 1 + Intro to AI</span></td><td><span class="coursecell ap">AP Computer Science A</span></td></tr><tr data-start="11"><th scope="row">5</th><td aria-label="Not shown">—</td><td aria-label="Not shown">—</td><td class="continues"><span class="coursecell ib">IB CS SL Year 1</span></td><td><span class="coursecell ib">IB CS SL Year 2</span></td></tr><tr data-start="12"><th scope="row">6</th><td aria-label="Not shown">—</td><td aria-label="Not shown">—</td><td aria-label="Not shown">—</td><td><span class="coursecell intro">CS 1 + Intro to AI</span></td></tr><tr data-start="12"><th scope="row">7</th><td aria-label="Not shown">—</td><td aria-label="Not shown">—</td><td aria-label="Not shown">—</td><td><span class="coursecell ap">AP Computer Science A</span></td></tr></tbody></table></div>
+<p class="pathnote">CS 1 and Intro to AI are each half-year courses, shown together on the chart and marked new for 2026–2027. The arrows represent chart sequences, not guaranteed admission or formal prerequisites. The photographed footnote is blurry; confirm exact enrollment rules with Ms. Medina.</p>
+<button id="ask-path" class="primary" type="button">Ask about these pathways →</button>
+</div></section>
+<section class="cssection" id="resources"><h2>Study &amp; programming resources</h2><div class="cscards"><article class="cscard"><h3>Java reference</h3><p>Language and standard library documentation.</p><a href="https://docs.oracle.com/en/java/" target="_blank" rel="noopener noreferrer">Java documentation ↗</a></article><article class="cscard"><h3>Java tutorials</h3><p>Review language fundamentals and examples.</p><a href="https://dev.java/learn/" target="_blank" rel="noopener noreferrer">Learn Java ↗</a></article><article class="cscard"><h3>Practice</h3><p>Trace code, explain algorithms and test edge cases.</p><button type="button" class="secondary ask-link" data-question="Explain HashMaps in Java with a simple example.">Ask for help →</button></article><article class="cscard"><h3>Teacher guidance</h3><p>Check official course materials for actual assignments and dates.</p><button type="button" class="secondary ask-link" data-question="How can I contact Ms. Medina?">Ask for contact →</button></article></div></section>
+<section class="cssection" id="demo-materials"><h2>Classroom demonstration materials</h2><p>These fictional examples allow testing of syllabus, assignment, policy, calendar and competition-result retrieval. They are not real instructions from Ms. Medina.</p><div class="cscards"><article class="cscard"><span class="kicker">Fictional demo</span><h3>Assignments</h3><p>Example Java and AI projects.</p><button class="secondary ask-link" type="button" data-question="What fictional demo assignments are in the database?">Explore example →</button></article><article class="cscard"><span class="kicker">Fictional demo</span><h3>Grading</h3><p>An invented grading distribution.</p><button class="secondary ask-link" type="button" data-question="What is the fictional demo grading policy?">Explore example →</button></article><article class="cscard"><span class="kicker">Fictional demo</span><h3>Calendar</h3><p>Example quiz and project dates.</p><button class="secondary ask-link" type="button" data-question="What are the fictional demo calendar dates?">Explore example →</button></article><article class="cscard"><span class="kicker">Fictional demo</span><h3>Class policies</h3><p>Example late work and integrity rules.</p><button class="secondary ask-link" type="button" data-question="What is the fictional demo late work policy?">Explore example →</button></article></div></section>
+</div></main><footer class="csfooter"><strong>SenatorAI-CS</strong><br>Independent student project for computer science at Brien McMahon High School. Not an official school website.</footer><!-- Floating SenatorAI chatbot -->
+
+<section id="chat" aria-label="SenatorAI-CS chat" hidden>
+
+    <div class="chat-header">
+
+        <svg class="chat-mark" aria-hidden="true">
+            <use href="#mark"/>
+        </svg>
+
+        <div class="chat-heading">
+
+            <h2>SenatorAI-CS</h2>
+
+            <div id="status" role="status">
+                Computer science assistant
+            </div>
+
+        </div>
+
+        <button id="minimize"
+                type="button"
+                title="Minimize chat"
+                aria-label="Minimize chat">
+
+            −
+
+        </button>
+
+    </div>
+
+    <!-- Scrollable chat messages -->
+
+    <div id="messages"
+         role="log"
+         aria-live="polite"
+         aria-label="Chat messages">
+
+        <div class="message">
+
+            <div class="author">SENATORAI-CS</div>
+
+            <div class="bubble">Hi! I'm SenatorAI-CS. Ask me about Ms. Medina’s course pathways, programming, AI, or clearly labeled demo class materials.</div>
+
+        </div>
+
+        <!-- Suggested questions -->
+
+        <div id="suggestions">
+
+            <div class="try">TRY ASKING</div>
+
+            <button type="button">
+                What courses can I start in grade 10?
+            </button>
+
+            <button type="button">
+                What computer science classes are offered?
+            </button>
+
+            <button type="button">
+                Explain the difference between IB CS SL and HL.
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Chat input area -->
+
+    <div class="bottom">
+
+        <form id="compose" class="compose">
+
+            <input id="question"
+                   placeholder="Ask about computer science..."
+                   aria-label="Ask a computer science question"
+                   maxlength="1000"
+                   autocomplete="off">
+
+            <button id="send" type="submit">
+                Send ↑
+            </button>
+
+        </form>
+
+        <p class="note">
+            AI can make mistakes. Verify course details with Ms. Medina.
+        </p>
+
+        <p class="note">
+            Student prototype • Computer science assistant
+        </p>
+
+        <p class="note">
+            Questions are processed by Cloudflare. Do not enter private information.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- Button displayed when chat is minimized -->
+
+<button id="launcher"
+        type="button"
+        aria-controls="chat">
+
+    ✦ Ask SenatorAI-CS
+
+</button>
+
+<script>
+const byId = id => document.getElementById(id);
+// Chat interface elements
+
+const chat = byId('chat');
+
+const launcher = byId('launcher');
+
+const messages = byId('messages');
+
+const input = byId('question');
+
+const send = byId('send');
+
+const status = byId('status');
+
+const suggestions = [
+    ...document.querySelectorAll('#suggestions button')
+];
+
+let busy = false;
+
+// Automatically scroll to the latest message
+
+function scrollChat() {
+
+    messages.scrollTop = messages.scrollHeight;
+}
+
+// Render a limited Markdown subset with DOM nodes, never with untrusted HTML.
+function appendInline(parent, value) {
+    const pattern = /\\([\\`*_])|`([^`\n]+)`|\*\*([^*\n]+)\*\*|__([^_\n]+)__|\*([^*\n]+)\*/g;
+    let end = 0;
+    for (const match of value.matchAll(pattern)) {
+        parent.append(document.createTextNode(value.slice(end, match.index)));
+        if (match[1]) parent.append(document.createTextNode(match[1]));
+        else {
+            const node = document.createElement(match[2] ? 'code' : match[5] ? 'em' : 'strong');
+            node.textContent = match[2] ?? match[3] ?? match[4] ?? match[5];
+            parent.append(node);
+        }
+        end = match.index + match[0].length;
+    }
+    parent.append(document.createTextNode(value.slice(end)));
+}
+function renderReply(parent, text) {
+    const lines = text.replace(/\r\n?/g,'\n').split('\n');
+    const cells = line => line.trim().replace(/^\||\|$/g,'').split('|').map(x=>x.trim());
+    let i=0, paragraph=null, list=null, listType='';
+    const reset=()=>{paragraph=null;list=null;listType='';};
+    while(i<lines.length) {
+        const line=lines[i];
+        if(/^\s*```/.test(line)) {
+            reset(); const code=[]; i++;
+            while(i<lines.length && !/^\s*```\s*$/.test(lines[i])) code.push(lines[i++]);
+            if(i<lines.length)i++;
+            const pre=document.createElement('pre'), node=document.createElement('code');
+            node.textContent=code.join('\n');pre.append(node);parent.append(pre);continue;
+        }
+        if(!line.trim()){reset();i++;continue;}
+        if(/^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/.test(line)){reset();parent.append(document.createElement('hr'));i++;continue;}
+        if(i+1<lines.length && line.includes('|') && lines[i+1].includes('|') && cells(lines[i+1]).every(x=>/^:?-{3,}:?$/.test(x))){
+            reset();const wrap=document.createElement('div');wrap.className='reply-table';const table=document.createElement('table');
+            const head=document.createElement('thead'), body=document.createElement('tbody');
+            function row(target, line, tag){const tr=document.createElement('tr');for(const c of cells(line)){const td=document.createElement(tag);appendInline(td,c);tr.append(td);}target.append(tr);}
+            row(head,line,'th');i+=2;while(i<lines.length && lines[i].trim() && lines[i].includes('|'))row(body,lines[i++],'td');
+            table.append(head,body);wrap.append(table);parent.append(wrap);continue;
+        }
+        const heading=line.match(/^\s*#{1,6}\s+(.+)$/);
+        if(heading){reset();const h=document.createElement('h3');appendInline(h,heading[1]);parent.append(h);i++;continue;}
+        const item=line.match(/^\s*(?:([-+*•])|(\d+)[.)])\s+(.+)$/);
+        if(item){paragraph=null;const kind=item[2]?'ol':'ul';if(!list||listType!==kind){list=document.createElement(kind);listType=kind;if(item[2])list.start=Number(item[2]);parent.append(list);}const li=document.createElement('li');appendInline(li,item[3]);list.append(li);i++;continue;}
+        list=null;listType='';if(!paragraph){paragraph=document.createElement('p');parent.append(paragraph);}else paragraph.append(document.createElement('br'));appendInline(paragraph,line);i++;
+    }
+}
+
+// Add a message bubble
+
+function addMessage(text, user = false) {
+
+    const message = document.createElement('div');
+
+    message.className =
+        'message' + (user ? ' user' : '');
+
+    const author = document.createElement('div');
+
+    author.className = 'author';
+
+    author.textContent =
+        user ? 'YOU' : 'SENATORAI-CS';
+
+    const bubble = document.createElement('div');
+
+    bubble.className = 'bubble';
+
+    if (user) bubble.textContent = text;
+    else renderReply(bubble, text);
+
+    message.append(author, bubble);
+
+    messages.append(message);
+
+    scrollChat();
+
+    return message;
+}
+
+// Minimize the chatbot
+
+byId('minimize').addEventListener('click', () => {
+
+    chat.hidden = true;
+
+    launcher.hidden = false;
+
+    launcher.focus();
+});
+
+// Reopen the chatbot
+
+launcher.addEventListener('click', () => {
+
+    chat.hidden = false;
+
+    launcher.hidden = true;
+
+    scrollChat();
+
+    if (!busy) {
+
+        input.focus();
+
+    } else {
+
+        byId('minimize').focus();
+    }
+});
+
+// Send question to the Java server
+
+async function ask(question) {
+
+    question = question.trim();
+
+    if (!question || busy) {
+
+        return;
+    }
+
+    if (new TextEncoder().encode(question).length > 4000) {
+
+        addMessage('Please enter a shorter question.');
+
+        return;
+    }
+
+    busy = true;
+
+    input.value = '';
+
+    input.disabled = true;
+
+    send.disabled = true;
+
+    suggestions.forEach(button => {
+
+        button.disabled = true;
+    });
+
+    status.textContent = 'Generating a response...';
+
+    // Display user question
+
+    byId("suggestions").hidden = true;
+    addMessage(question, true);
+
+    // Display thinking indicator
+
+    const typing = document.createElement('div');
+
+    typing.className = 'typing';
+
+    typing.textContent = 'SenatorAI-CS is thinking...';
+
+    messages.append(typing);
+
+    scrollChat();
+
+    try {
+
+        // Connect to the existing Java backend
+
+        const response = await fetch('/ask', {
+
+            method: 'POST',
+
+            headers: {
+
+                'Content-Type': 'text/plain; charset=UTF-8',
+
+                'X-SenatorAI': '1'
+            },
+
+            body: question
+        });
+
+        const answer = await response.text();
+
+        typing.remove();
+
+        if (response.ok) {
+
+            addMessage(
+                answer.trim()
+                || 'No response received. Please try again.'
+            );
+
+        } else {
+
+            addMessage(
+                answer.trim()
+                || 'Unable to process your question. Please try again.'
+            );
+        }
+
+    } catch (error) {
+
+        typing.remove();
+
+        addMessage(
+            'Unable to get a response. Please try again.'
+        );
+
+    } finally {
+
+        busy = false;
+
+        status.textContent =
+            'Computer science assistant';
+
+        input.disabled = false;
+
+        send.disabled = false;
+
+        suggestions.forEach(button => {
+
+            button.disabled = false;
+        });
+
+        if (!chat.hidden) {
+
+            input.focus();
+
+            scrollChat();
+        }
+    }
+}
+
+// Handle Send button and Enter key
+
+byId('compose').addEventListener('submit', event => {
+
+    event.preventDefault();
+
+    ask(input.value);
+});
+
+// Handle suggested questions
+
+suggestions.forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        ask(button.textContent);
+    });
+});
+
+
+// Pathway filters and homepage question shortcuts.
+let selectedGrade = 'all';
+function openChat() { chat.hidden=false; launcher.hidden=true; scrollChat(); if (!busy) input.focus(); }
+function startQuestion(q) { openChat(); if (!busy) { input.value=q; input.focus(); } }
+document.querySelectorAll('.open-chat').forEach(b=>b.addEventListener('click',openChat));
+document.querySelectorAll('.ask-link').forEach(b=>b.addEventListener('click',()=>startQuestion(b.dataset.question)));
+const filterButtons=[...document.querySelectorAll('.filters button')];
+filterButtons.forEach(b=>b.addEventListener('click',()=>{
+    selectedGrade=b.dataset.grade;
+    filterButtons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    let count=0;
+    document.querySelectorAll('.pathways tbody tr').forEach(row=>{
+        row.hidden=selectedGrade!=='all' && row.dataset.start!==selectedGrade;
+        if (!row.hidden) count++;
+    });
+    byId('path-count').textContent=selectedGrade==='all'?'Showing all 7 pathways.':`Showing ${count} ${count===1?'pathway':'pathways'} starting in grade ${selectedGrade}.`;
+}));
+byId('ask-path').addEventListener('click',()=>startQuestion(selectedGrade==='all'?'Explain the seven computer science course pathways.':`What computer science pathways can I start in grade ${selectedGrade}?`));
+</script></body></html>
