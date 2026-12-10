@@ -1,12 +1,12 @@
 FICTIONAL DEMONSTRATION POLICIES — NOT MS. MEDINA'S ACTUAL RULES
-DEMO ONLY | Example grading distribution: projects 40%, assessments 35%, practice assignments 25%. This is invented for testing and is not an actual grading scheme.
-DEMO ONLY | Example late work policy: students may submit practice work up to five school days late. This is invented for testing; ask Ms. Medina for the actual policy.
-DEMO ONLY | Example academic integrity policy: explain your own code, acknowledge outside assistance, and follow the teacher's instructions about collaboration and AI use. Actual policy is not supplied.
-DEMO ONLY | Sample project rubric: functionality 40%, algorithm and design 25%, testing 20%, documentation and reflection 15%. This is an invented project rubric, not an official IA or classroom rubric.
-DEMO ONLY | Sample quizzes and assessments: code tracing, multiple choice, short written explanations and independently written programs; feedback is used to identify misconceptions. No verified retake policy supplied.
-DEMO ONLY | Example late work extension: ask before the deadline when possible; missed practice work may be submitted within the existing five-school-day example window; projects and major assessments require individual arrangements. This is fictional.
-DEMO ONLY | Sample makeup policy: arrange missed assessments with the teacher after returning to class; no automatic penalties are assumed. Fictional example only.
-DEMO ONLY | Sample revision policy: students may revise one programming project after feedback and explain their changes. Actual resubmission policy not supplied.
-DEMO ONLY | Sample participation expectations: participate in labs, keep files organized, explain your approach and respect others' work. No actual participation grade is established.
-DEMO ONLY | Example grading calculation: 90% projects, 80% assessments and 100% practice yields 89% overall using fictional weights 40%, 35%, 25%. Actual class grades use official gradebook rules.
-DEMO ONLY | Sample academic integrity: use external explanations to learn, cite assistance, do not submit another student's code, and follow assignment-specific AI permissions. Official rules must be confirmed with the teacher.
+Example grading distribution: projects 40%, assessments 35%, practice assignments 25%. This is invented for testing and is not an actual grading scheme.
+Example late work policy: students may submit practice work up to five school days late. This is invented for testing; ask Ms. Medina for the actual policy.
+Example academic integrity policy: explain your own code, acknowledge outside assistance, and follow the teacher's instructions about collaboration and AI use. Actual policy is not supplied.
+Sample project rubric: functionality 40%, algorithm and design 25%, testing 20%, documentation and reflection 15%. This is an invented project rubric, not an official IA or classroom rubric.
+Sample quizzes and assessments: code tracing, multiple choice, short written explanations and independently written programs; feedback is used to identify misconceptions. No verified retake policy supplied.
+Example late work extension: ask before the deadline when possible; missed practice work may be submitted within the existing five-school-day example window; projects and major assessments require individual arrangements. This is fictional.
+Sample makeup policy: arrange missed assessments with the teacher after returning to class; no automatic penalties are assumed. Fictional example only.
+Sample revision policy: students may revise one programming project after feedback and explain their changes. Actual resubmission policy not supplied.
+Sample participation expectations: participate in labs, keep files organized, explain your approach and respect others' work. No actual participation grade is established.
+Example grading calculation: 90% projects, 80% assessments and 100% practice yields 89% overall using fictional weights 40%, 35%, 25%. Actual class grades use official gradebook rules.
+Sample academic integrity: use external explanations to learn, cite assistance, do not submit another student's code, and follow assignment-specific AI permissions. Official rules must be confirmed with the teacher.
