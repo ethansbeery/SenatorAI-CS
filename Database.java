@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 public class Database {
     private static final Path ROOT = Path.of("database");
     private static final Set<String> FILES = Set.of("general.txt", "courses.txt", "pathways.txt",
-        "curriculum.txt", "assignments.txt", "policies.txt", "resources.txt", "calendar.txt");
+        "curriculum.txt", "assignments.txt", "policies.txt", "resources.txt", "calendar.txt", "scores.txt", "syllabus.txt", "exams.txt");
     private static final Set<String> STOP = Set.of("a","an","the","to","of","for","at","in","on","and",
         "or","is","are","do","does","can","i","my","me","you","what","which","how","when","where",
         "should","would","could","please","about","tell","be","it","this","that","with","from","take","want");
@@ -37,7 +37,13 @@ public class Database {
                 case "pathways", "sequence", "sequences", "path" -> "pathway";
                 case "projects", "assignments", "homework" -> "assignment";
                 case "grades", "grading", "gradebook" -> "grade";
-                case "quizzes", "tests", "assessment", "assessments", "exam", "exams" -> "quiz";
+                case "quizzes", "tests", "assessment", "assessments" -> "quiz";
+                case "exams", "examination", "examinations" -> "exam";
+                case "scores", "results", "result", "points", "standings", "leaderboard" -> "score";
+                case "competition", "competitions", "tournament", "tournaments", "codequest" -> "competition";
+                case "teams" -> "team";
+                case "won", "winner", "winning", "wins" -> "win";
+                case "syllabi", "units", "curriculum", "outline" -> "syllabus";
                 case "deadlines", "due" -> "deadline";
                 case "policies", "rules" -> "policy";
                 default -> w;
@@ -67,12 +73,18 @@ public class Database {
         String q = normalize(question);
         Set<String> keywords = words(question);
         List<Entry> entries = load();
-        boolean planning = coursePlanning(q);
+        boolean competition = q.matches(".*\\b(codequest|code quest|competition|competitions|tournament|team|teams|leaderboard|standings|won|winner|win|scores|results)\\b.*");
+        boolean externalExam = q.matches(".*\\b(ap|ib|csa|hl|sl|paper|ia|internal assessment|bluebook)\\b.*") && q.matches(".*\\b(exam|exams|test|tests|paper|papers|ia|assessment|assessments|weight|weighting|score|scores|format)\\b.*");
+        boolean syllabus = keywords.contains("syllabus") || q.matches(".*\\b(learn|learning|cover|covered|topics|teach|taught|semester|syllabus|syllabi|curriculum|what do (?:you|we|students) do)\\b.*");
+        boolean planning = coursePlanning(q) && !competition && !externalExam && !syllabus;
         Set<String> preferred = new HashSet<>();
         if (planning) { preferred.add("courses.txt"); preferred.add("pathways.txt"); }
+        if (syllabus && !competition) { preferred.add("syllabus.txt"); preferred.add("courses.txt"); }
+        if (competition && !externalExam) preferred.add("scores.txt");
+        if (externalExam) preferred.add("exams.txt");
         if (keywords.contains("assignment")) preferred.add("assignments.txt");
         if (keywords.contains("policy") || q.matches(".*\\b(late|grading|gradebook|percent|integrity)\\b.*")) preferred.add("policies.txt");
-        if (keywords.contains("deadline") || keywords.contains("quiz") || q.matches(".*\\b(calendar|upcoming|date)\\b.*")) preferred.add("calendar.txt");
+        if (!externalExam && (keywords.contains("deadline") || keywords.contains("quiz") || q.matches(".*\\b(calendar|upcoming|date)\\b.*"))) preferred.add("calendar.txt");
         if (q.matches(".*\\b(resource|resources|study|tutorial|documentation)\\b.*")) preferred.add("resources.txt");
         if (q.matches(".*\\b(medina|teacher|email|contact)\\b.*")) preferred.add("general.txt");
         // Inverse-frequency weighting rewards uncommon query terms.
@@ -86,6 +98,11 @@ public class Database {
             for (String term : keywords) if (body.contains(term))
                 score += 1 + Math.log((entries.size()+1.0)/(frequency.get(term)+1.0));
             if (preferred.contains(e.file)) score = score * 2.5 + 1.0;
+            if (competition && e.file.equals("scores.txt") && !externalExam
+                && q.matches(".*\\b(last year|last school year|2025 2026)\\b.*")
+                && e.text.contains("2025–2026")) score += 8;
+            if (e.file.equals("syllabus.txt") && syllabus) score += 2;
+            if (e.file.equals("exams.txt") && externalExam) score += 3;
             // Keep unrelated fictional entries out of general educational answers.
             if (e.text.startsWith("DEMO ONLY") && !preferred.contains(e.file)) continue;
             if (score > 0) ranked.add(new Match(e, score));
@@ -93,8 +110,9 @@ public class Database {
         ranked.sort(Comparator.comparingDouble(Match::score).reversed());
         LinkedHashSet<Entry> selected = new LinkedHashSet<>();
         // Preserve all seven sequences for course planning, avoiding truncated pathways.
+        if (competition && !externalExam) entries.stream().filter(e -> e.file.equals("scores.txt") && e.text.startsWith("REPORTED RESULT")).forEach(selected::add);
         if (planning) entries.stream().filter(e -> e.file.equals("pathways.txt")).forEach(selected::add);
-        int maximum = planning ? 20 : 10;
+        int maximum = planning ? 20 : (syllabus || externalExam || competition ? 14 : 10);
         for (Match m : ranked) {
             if (selected.size() >= maximum) break;
             selected.add(m.entry);
