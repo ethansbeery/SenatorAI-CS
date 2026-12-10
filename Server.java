@@ -42,7 +42,7 @@ public class Server {
 
         int port = hosted
             ? Integer.parseInt(renderPort)
-            : 8080;
+            : Integer.getInteger("senator.port", 8080);
 
         String host = hosted
             ? "0.0.0.0"
@@ -50,7 +50,7 @@ public class Server {
 
         // Load website.
         String html = Files.readString(
-            Path.of("web", "index.html")
+            Path.of("web", "index.html"), StandardCharsets.UTF_8
         );
 
         // Create HTTP server.
@@ -187,7 +187,7 @@ public class Server {
         // Start the web server.
         server.start();
 
-        System.out.println("SenatorAI website is running.");
+        System.out.println("SenatorAI-CS website is running.");
 
         if (hosted) {
 
@@ -196,7 +196,7 @@ public class Server {
             );
 
             System.out.println(
-                "Hosted demo: language model disabled."
+                "Hosted demo: cloud AI uses configured environment variables."
             );
 
         } else {

@@ -1,6 +1,9 @@
 
 import javax.swing.*;
 import javax.swing.border.*;
+import javax.swing.text.*;
+import javax.swing.table.*;
+import java.util.regex.*;
 import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.event.*;
@@ -44,8 +47,6 @@ public class GUI extends JFrame {
         layers.setOpaque(true);
         layers.setBackground(Color.WHITE);
 
-        // Load a real homepage screenshot if available
-        BufferedImage snapshot = load("homepage.png");
 
         JComponent page = buildPage();
 
@@ -113,8 +114,8 @@ public class GUI extends JFrame {
                 0, 23, w, Math.max(0, h - 23)
         );
 
-        int cw = Math.min(408, w - 30);
-        int ch = Math.min(555, h - 67);
+        int cw = Math.min(480, Math.max(1, w - 30));
+        int ch = Math.min(690, Math.max(1, h - 67));
 
         chat.setBounds(
                 w - cw - 22,
@@ -126,9 +127,9 @@ public class GUI extends JFrame {
         chat.setVisible(open);
 
         launcher.setBounds(
-                w - 205,
+                w - 232,
                 h - 70,
-                183,
+                210,
                 48
         );
 
@@ -263,9 +264,27 @@ public class GUI extends JFrame {
     private JPanel buildPage() {
         JPanel page = vertical(Color.WHITE);
         page.setBorder(new EmptyBorder(24, 24, 24, 24));
-        section(page, "Brien McMahon High School | Computer Science");
-        page.add(label("Ms. Medina • SenatorAI-CS", 17, Font.BOLD, MUTED));
-        page.add(Box.createVerticalStrut(20));
+        JPanel hero = vertical(NAVY);
+        hero.setAlignmentX(0);
+        hero.setBorder(new EmptyBorder(24,24,24,24));
+        hero.add(label("BRIEN McMAHON HIGH SCHOOL  /  COMPUTER SCIENCE", 14, Font.BOLD, Color.WHITE));
+        hero.add(Box.createVerticalStrut(10));
+        hero.add(label("Find your path in computer science.", 28, Font.BOLD, Color.WHITE));
+        hero.add(label("Ms. Medina  •  Course planning and programming support", 15, Font.PLAIN, Color.WHITE));
+        hero.add(Box.createVerticalStrut(12));
+        JButton start = button("Ask SenatorAI-CS", RED, Color.WHITE);
+        start.setAlignmentX(0); start.addActionListener(e -> { open=true; arrange(); input.requestFocusInWindow(); });
+        hero.add(start); hero.setMaximumSize(new Dimension(Integer.MAX_VALUE,180)); page.add(hero);
+        page.add(Box.createVerticalStrut(24));
+        section(page, "Explore the courses");
+        JPanel cards = panel(new GridLayout(2,2,10,10), Color.WHITE);
+        cards.setAlignmentX(0); cards.setMaximumSize(new Dimension(Integer.MAX_VALUE,155));
+        String[][] courses = {{"CS 1","Half-year introduction to computing"},{"Intro to AI","Half-year introduction to artificial intelligence"},{"AP Computer Science A","Java and problem solving"},{"IB Computer Science","Two-year HL and SL pathways"}};
+        for (String[] course : courses) {
+            JPanel card = vertical(PALE); card.setBorder(new CompoundBorder(new LineBorder(LINE),new EmptyBorder(10,12,10,12)));
+            card.add(label(course[0],16,Font.BOLD,NAVY)); card.add(Box.createVerticalStrut(5)); card.add(label(course[1],12,Font.PLAIN,MUTED)); cards.add(card);
+        }
+        page.add(cards); page.add(Box.createVerticalStrut(24));
         section(page, "Course pathways");
         String[] headings = {"Grade 9", "Grade 10", "Grade 11", "Grade 12"};
         String[][] pathways = {
@@ -280,11 +299,27 @@ public class GUI extends JFrame {
         JTable table = new JTable(pathways, headings) {
             @Override public boolean isCellEditable(int row, int col) { return false; }
         };
-        table.setRowHeight(34);
+        table.setRowHeight(40); table.setFont(font(Font.PLAIN,13)); table.getTableHeader().setFont(font(Font.BOLD,13));
+        table.getTableHeader().setReorderingAllowed(false); table.setGridColor(LINE); table.setFillsViewportHeight(true);
+        table.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
+            @Override public Component getTableCellRendererComponent(JTable t,Object value,boolean selected,boolean focus,int row,int col) {
+                super.getTableCellRendererComponent(t,value,selected,focus,row,col);
+                String text=String.valueOf(value); setHorizontalAlignment(CENTER);
+                if(!selected) {setForeground(NAVY);setBackground(text.startsWith("CS 1")?new Color(231,240,252):text.startsWith("AP")?new Color(255,240,213):text.startsWith("IB")?new Color(228,242,234):Color.WHITE);}
+                return this;
+            }
+        });
+        TableRowSorter<javax.swing.table.TableModel> sorter = new TableRowSorter<>(table.getModel());
+        table.setRowSorter(sorter); for(int col=0;col<4;col++) sorter.setSortable(col,false);
+        JPanel filter = panel(new FlowLayout(FlowLayout.LEFT,6,0),Color.WHITE); filter.setAlignmentX(0); filter.setMaximumSize(new Dimension(Integer.MAX_VALUE,40));
+        filter.add(label("Starting grade:",13,Font.BOLD,NAVY));
+        JComboBox<String> grades = new JComboBox<>(new String[]{"All pathways","Grade 9","Grade 10","Grade 11","Grade 12"});
+        grades.addActionListener(e -> { int grade=grades.getSelectedIndex(); sorter.setRowFilter(grade==0?null:new RowFilter<javax.swing.table.TableModel,Integer>() { public boolean include(Entry<? extends javax.swing.table.TableModel,? extends Integer> entry) { int row=entry.getIdentifier(); return (row==0?1:row<=2?2:row<=4?3:4)==grade; }}); });
+        filter.add(grades);page.add(filter);page.add(Box.createVerticalStrut(8));
         JScrollPane pane = new JScrollPane(table);
         pane.setAlignmentX(0);
-        pane.setPreferredSize(new Dimension(700, 270));
-        pane.setMaximumSize(new Dimension(Integer.MAX_VALUE, 270));
+        pane.setPreferredSize(new Dimension(700, 310));
+        pane.setMaximumSize(new Dimension(Integer.MAX_VALUE, 310));
         page.add(pane);
         page.add(Box.createVerticalStrut(12));
         JTextArea notes = new JTextArea("CS 1 and Intro to AI are each half-year courses. Confirm actual placement and prerequisites with Ms. Medina. Example assignments, dates and policies are fictional. The browser version also includes the original chart photograph and grade filters.");
@@ -373,7 +408,7 @@ public class GUI extends JFrame {
         JPanel heading = vertical(NAVY);
 
         heading.add(label(
-                "SenatorAI",
+                "SenatorAI-CS",
                 19, Font.BOLD, Color.WHITE
         ));
 
@@ -579,6 +614,44 @@ public class GUI extends JFrame {
         return card;
     }
 
+    // A deliberately small Markdown renderer. No HTML is interpreted.
+    private static void styleReply(JTextPane pane, String text, boolean user) {
+        StyledDocument doc = pane.getStyledDocument();
+        SimpleAttributeSet base = new SimpleAttributeSet();
+        StyleConstants.setFontFamily(base, "SansSerif");
+        StyleConstants.setFontSize(base, 14);
+        StyleConstants.setForeground(base, user ? Color.WHITE : INK);
+        SimpleAttributeSet bold = new SimpleAttributeSet(base); StyleConstants.setBold(bold,true);
+        SimpleAttributeSet italic = new SimpleAttributeSet(base); StyleConstants.setItalic(italic,true);
+        SimpleAttributeSet code = new SimpleAttributeSet(base); StyleConstants.setFontFamily(code,"Monospaced"); StyleConstants.setFontSize(code,13); StyleConstants.setBackground(code,new Color(234,240,246));
+        Pattern inline = Pattern.compile("`([^`\\n]+)`|\\*\\*([^*\\n]+)\\*\\*|__([^_\\n]+)__|\\*([^*\\n]+)\\*");
+        try {
+            if(user) { doc.insertString(0,text,base); return; }
+            boolean fenced=false;
+            String[] lines=text.replace("\r\n","\n").replace('\r','\n').split("\n",-1);
+            for(int n=0;n<lines.length;n++) {
+                String line=lines[n];
+                if(line.stripLeading().startsWith("```")) { fenced=!fenced; continue; }
+                if(n>0 && doc.getLength()>0) doc.insertString(doc.getLength(),"\n",base);
+                if(fenced) {doc.insertString(doc.getLength(),line,code);continue;}
+                Matcher heading=Pattern.compile("^\\s*#{1,6}\\s+(.+)$").matcher(line);
+                if(heading.matches()){doc.insertString(doc.getLength(),heading.group(1),bold);continue;}
+                line=line.replaceFirst("^\\s*[-+*]\\s+","• ");
+                Matcher m=inline.matcher(line); int end=0;
+                while(m.find()) {
+                    doc.insertString(doc.getLength(),line.substring(end,m.start()),base);
+                    if(m.group(1)!=null)doc.insertString(doc.getLength(),m.group(1),code);
+                    else if(m.group(2)!=null)doc.insertString(doc.getLength(),m.group(2),bold);
+                    else if(m.group(3)!=null)doc.insertString(doc.getLength(),m.group(3),bold);
+                    else doc.insertString(doc.getLength(),m.group(4),italic);
+                    end=m.end();
+                }
+                doc.insertString(doc.getLength(),line.substring(end),base);
+            }
+        } catch(BadLocationException e) {pane.setText(text);}
+        pane.setCaretPosition(0);
+    }
+
     // Add individual chat message bubbles
     private void addMessage(boolean user, String text) {
 
@@ -593,7 +666,7 @@ public class GUI extends JFrame {
         JPanel stack = vertical(PALE);
 
         JLabel author = label(
-                user ? "YOU" : "SENATORAI",
+                user ? "YOU" : "SENATORAI-CS",
                 10, Font.BOLD, MUTED
         );
 
@@ -602,12 +675,10 @@ public class GUI extends JFrame {
         stack.add(author);
         stack.add(Box.createVerticalStrut(4));
 
-        JTextArea bubble = new JTextArea(text);
-
+        JTextPane bubble = new JTextPane();
         bubble.setEditable(false);
         bubble.setFocusable(true);
-        bubble.setLineWrap(true);
-        bubble.setWrapStyleWord(true);
+        styleReply(bubble, text, user);
 
         bubble.setFont(font(Font.PLAIN, 14));
 
@@ -628,12 +699,12 @@ public class GUI extends JFrame {
         ));
 
         int width = Math.min(
-                280,
+                405,
                 Math.max(
                         155,
-                        chat == null
-                                ? 275
-                                : chat.getWidth() - 90
+                        chat == null || chat.getWidth() == 0
+                                ? 395
+                                : chat.getWidth() - 65
                 )
         );
 

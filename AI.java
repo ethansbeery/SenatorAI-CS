@@ -1,6 +1,7 @@
 
 import java.net.URI;
 import java.net.http.*;
+import java.nio.charset.StandardCharsets;
 import java.time.*;
 import java.util.*;
 import java.util.regex.*;
@@ -83,7 +84,7 @@ public class AI {
                 + "When a question involves actual class assignments, dates, grades or policies and no verified information exists, say it is not confirmed. "
                 + "Every DEMO ONLY record is fictional. Never present it as real; label it explicitly as fictional if mentioning it. "
                 + "General computer science explanations may use general knowledge, but do not attribute them to Ms. Medina's actual syllabus. "
-                + "If local information is missing, say so and suggest checking official class materials. Keep answers concise.\n"
+                + "If local information is missing, say so and suggest checking official class materials. Keep answers concise. Use ordinary Markdown headings, bold, bullet or numbered lists, inline code and fenced code blocks when helpful. Use actual Unicode symbols and characters rather than spelling out escape sequences. Do not use HTML or LaTeX syntax.\n"
                 + "Retrieved reference information:\n" + (knowledge.isBlank() ? "No matching class records.\n" : knowledge)
                 + (follow ? "Earlier user questions (context only):\n" + String.join("\n",history) + "\n" : "")
                 + "Current question: " + question;
@@ -96,9 +97,9 @@ public class AI {
                 String json = "{\"model\":\"qwen2.5:1.5b\",\"stream\":false,\"keep_alive\":\"5m\",\"prompt\":"
                     + quote(prompt) + ",\"options\":{\"temperature\":0.0,\"num_predict\":512,\"num_ctx\":8192}}";
                 HttpRequest request = HttpRequest.newBuilder().uri(URI.create("http://localhost:11434/api/generate"))
-                    .timeout(Duration.ofSeconds(120)).header("Content-Type","application/json")
-                    .POST(HttpRequest.BodyPublishers.ofString(json)).build();
-                HttpResponse<String> response = CLIENT.send(request,HttpResponse.BodyHandlers.ofString());
+                    .timeout(Duration.ofSeconds(120)).header("Content-Type","application/json; charset=UTF-8")
+                    .POST(HttpRequest.BodyPublishers.ofString(json, StandardCharsets.UTF_8)).build();
+                HttpResponse<String> response = CLIENT.send(request,HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
                 if (response.statusCode()!=200) return "Local AI is temporarily unavailable. Check Ollama.";
                 answer = extract(response.body());
             }
@@ -129,12 +130,12 @@ public class AI {
                 + account + "/ai/v1/chat/completions"))
             .timeout(Duration.ofSeconds(60))
             .header("Authorization", "Bearer " + token)
-            .header("Content-Type", "application/json")
-            .POST(HttpRequest.BodyPublishers.ofString(json))
+            .header("Content-Type", "application/json; charset=UTF-8")
+            .POST(HttpRequest.BodyPublishers.ofString(json, StandardCharsets.UTF_8))
             .build();
 
         HttpResponse<String> response = CLIENT.send(request,
-            HttpResponse.BodyHandlers.ofString());
+            HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
         if (response.statusCode() != 200) {
             // Never print API credentials, response bodies or user questions.
             System.err.println("Cloud AI HTTP status: " + response.statusCode());

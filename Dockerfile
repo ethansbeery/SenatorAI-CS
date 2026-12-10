@@ -6,7 +6,8 @@ COPY *.java ./
 COPY database/ ./database/
 COPY web/ ./web/
 
-RUN javac *.java
+ENV LANG=C.UTF-8
+RUN javac -encoding UTF-8 *.java
 
 EXPOSE 10000
 
