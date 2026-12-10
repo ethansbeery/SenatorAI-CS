@@ -1,0 +1,10 @@
+COMPUTER SCIENCE COMPETITION RESULTS — REPORTED WIN AND FICTIONAL EXAMPLES
+REPORTED RESULT | 2025–2026 school year (last school year as of December 2026): Ms. Medina's advanced computer science team won first place at a programming competition, according to the project author. The event name, exact date, points and team name were not supplied. Do not treat the fictional results below as confirmation of those details.
+DEMO ONLY | 2025–2026 | Sample CodeQuest-style advanced division leaderboard (not actual event scores): BMHS Byte Knights — 1st, 285 points; Syntax Storm — 2nd, 280 points; Algorithm Alliance — 3rd, 250 points; Binary Bears — 4th, 220 points.
+DEMO ONLY | 2025–2026 | Sample novice division leaderboard: Pixel Pioneers — 1st, 180 points; BMHS Loop Legends — 2nd, 165 points; Debug Dragons — 3rd, 150 points; Stack Attack — 4th, 135 points.
+DEMO ONLY | 2024–2025 | Sample advanced programming competition: Syntax Storm — 1st, 260 points; Algorithm Alliance — 2nd, 245 points; BMHS Byte Knights — 3rd, 235 points; Runtime Rebels — 4th, 200 points.
+DEMO ONLY | 2024–2025 | Sample novice competition: BMHS Loop Legends — 1st, 170 points; Debug Dragons — 2nd, 155 points; Pixel Pioneers — 3rd, 145 points.
+DEMO ONLY | 2023–2024 | Sample advanced competition: Binary Bears — 1st, 230 points; BMHS Byte Knights — 2nd, 215 points; Runtime Rebels — 3rd, 195 points.
+DEMO ONLY | Example team names: BMHS Byte Knights (advanced) and BMHS Loop Legends (novice). These names are invented, not verified team names.
+DEMO ONLY | Example competition format: teams solve programming problems in Java, earn points for accepted solutions, and divide tasks by difficulty. Example practice includes string manipulation, arrays, sorting, algorithms and debugging. Actual event format and scoring vary.
+DEMO ONLY | Example team practice schedule: after school on Tuesdays, with additional practice before a competition. Actual meeting times and eligibility are not confirmed.

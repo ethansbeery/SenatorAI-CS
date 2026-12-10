@@ -3,3 +3,9 @@ DEMO ONLY | Java practice: create a console program that reads a number and prin
 DEMO ONLY | ArrayList project: build a simple book inventory that adds, searches and removes titles. Example criteria: methods, data storage, input validation and testing.
 DEMO ONLY | AI evaluation activity: compare responses to a set of questions and record factual errors, bias or uncertainty. Example criteria: repeatable tests and reflection.
 DEMO ONLY | RAG project: organize text files, retrieve relevant records, send context to a language model, evaluate responses and explain limitations. No actual submission deadline is supplied.
+DEMO ONLY | CS 1 project: interactive quiz game using input, conditional statements, loops, methods and a final score; include tests for invalid answers.
+DEMO ONLY | Intro to AI project: compare two model outputs on a small set of nonprivate questions, describe errors and propose an evaluation metric; summarize ethical considerations.
+DEMO ONLY | AP CSA project: design a library of Java classes and an ArrayList-based lending system; document constructors and methods, validate inputs and test edge cases.
+DEMO ONLY | IB SL project: design a small appointment or study planner; identify user needs, specify success criteria, implement and evaluate.
+DEMO ONLY | IB HL project: develop a Java application with a custom database, retrieval algorithm, external API and graphical interface; evaluate performance and usability. This is a sample project, not a required official IA topic.
+DEMO ONLY | Sample assessment types: weekly practice labs, unit quizzes, cumulative programming tasks, written concept assessments and final project demonstrations. Actual assignment list is not supplied.
